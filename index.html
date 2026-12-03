@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VetoLuma Pro</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root {
+    --vert: #4E9A8C; --vert-fonce: #2E6B5F; --vert-clair: #DCEEE8;
+    --creme: #FBF8F1; --texte: #1F2A28; --doux: #6B7672;
+    --orange: #E08A1E; --rouge: #D9534F; --bleu: #1565C0; --ok: #2E7D32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--creme); color: var(--texte);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  button, input, textarea { font: inherit; }
+  .cache { display: none !important; }
+
+  /* Connexion */
+  #connexion { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .boite {
+    width: 100%; max-width: 380px; background: #fff; border-radius: 22px;
+    padding: 32px 28px; box-shadow: 0 8px 30px rgba(46,107,95,.12); text-align: center;
+  }
+  .boite img { width: 84px; height: 84px; border-radius: 20px; }
+  .boite h1 { margin: 12px 0 2px; color: var(--vert); font-size: 28px; }
+  .boite p { margin: 0 0 22px; color: var(--doux); }
+  label { display: block; text-align: left; font-weight: 600; margin: 12px 0 4px; font-size: 14px; }
+  input, textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid #cfdad6; border-radius: 12px;
+    background: #fff;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--vert); border-color: transparent; }
+  .bouton {
+    border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; cursor: pointer;
+    background: var(--vert); color: #fff;
+  }
+  .bouton:hover { background: var(--vert-fonce); }
+  .bouton:disabled { opacity: .5; cursor: default; }
+  .bouton.large { width: 100%; margin-top: 22px; padding: 13px; }
+  .bouton.leger { background: var(--vert-clair); color: var(--vert-fonce); }
+  .bouton.leger:hover { background: #c9e4db; }
+  .bouton.rouge { background: #fff; color: var(--rouge); border: 1.5px solid #f0c2c0; }
+  .bouton.rouge:hover { background: #fdecea; }
+  .erreur { color: var(--rouge); margin-top: 12px; min-height: 1.4em; font-size: 14px; }
+
+  /* Tableau de bord */
+  header {
+    position: sticky; top: 0; z-index: 2; background: #fff;
+    border-bottom: 1px solid #e8eeec;
+  }
+  .barre {
+    max-width: 960px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .barre img { width: 42px; height: 42px; border-radius: 11px; }
+  .barre .titre { flex: 1; }
+  .barre .titre b { color: var(--vert); font-size: 20px; display: block; line-height: 1.1; }
+  .barre .titre span { color: var(--doux); font-size: 14px; }
+  .lien { background: none; border: 0; color: var(--doux); cursor: pointer; text-decoration: underline; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .onglets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .onglet {
+    border: 1px solid #d6e3df; background: #fff; border-radius: 999px;
+    padding: 9px 16px; cursor: pointer; font-weight: 600; color: var(--doux);
+  }
+  .onglet.actif { background: var(--vert); border-color: var(--vert); color: #fff; }
+  .compteur {
+    display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 6px;
+    border-radius: 999px; background: var(--orange); color: #fff; font-size: 13px; text-align: center;
+  }
+  .vide { text-align: center; color: var(--doux); padding: 60px 20px; }
+  .vide div { font-size: 44px; }
+  .carte {
+    background: #fff; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px;
+    border: 1px solid #edf1ef; box-shadow: 0 2px 10px rgba(0,0,0,.03);
+  }
+  .carte.nouvelle { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224,138,30,.15); }
+  .entete { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .quand {
+    background: var(--vert-clair); border-radius: 14px; padding: 8px 12px; text-align: center; min-width: 92px;
+  }
+  .quand .jour { font-size: 13px; color: var(--vert-fonce); text-transform: capitalize; }
+  .quand .heure { font-size: 22px; font-weight: 800; color: var(--vert-fonce); }
+  .infos { flex: 1; min-width: 220px; }
+  .infos .animal { font-size: 18px; font-weight: 700; }
+  .infos .ligne { color: var(--doux); }
+  .infos a { color: var(--vert-fonce); font-weight: 600; text-decoration: none; }
+  .etat {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .etat.en_attente { background: #fdf0de; color: var(--orange); }
+  .etat.confirme { background: #e3f2e5; color: var(--ok); }
+  .etat.refuse, .etat.annule { background: #fdecea; color: var(--rouge); }
+  .etat.propose { background: #e3eefb; color: var(--bleu); }
+  .message { margin-top: 8px; font-style: italic; color: var(--texte); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .formulaire {
+    margin-top: 14px; padding: 14px; border-radius: 14px; background: #f6f9f8;
+  }
+  .formulaire .actions { margin-top: 10px; }
+  .recu { color: var(--doux); font-size: 13px; margin-top: 10px; }
+  .direct { font-size: 13px; color: var(--doux); }
+  .direct::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #9aa; margin-right: 6px; vertical-align: 1px;
+  }
+  .direct.ok::before { background: #43A047; }
+  .offre {
+    background: linear-gradient(135deg, #7FB7A6, var(--vert)); color: #fff;
+    border-radius: 22px; padding: 26px; margin-bottom: 16px;
+  }
+  .offre h2 { margin: 0; font-size: 26px; }
+  .offre .prix { font-size: 38px; font-weight: 800; margin-top: 10px; }
+  .offre .prix s { opacity: .8; }
+  .offre .prix small { font-size: 16px; font-weight: 400; opacity: .85; }
+  .cadeau {
+    display: inline-block; margin-top: 10px; background: #fff; color: var(--vert-fonce);
+    border-radius: 999px; padding: 6px 14px; font-weight: 700;
+  }
+  .inclus li { margin: 6px 0; }
+  .fil-entete { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .fil-entete b { font-size: 18px; flex: 1; }
+  .bulles { display: flex; flex-direction: column; gap: 8px; max-height: 55vh; overflow-y: auto; padding: 4px; }
+  .bulle { max-width: 75%; padding: 10px 14px; border-radius: 18px; white-space: pre-wrap; }
+  .bulle.client { background: #fff; border: 1px solid #e6ecea; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .bulle.clinique { background: var(--vert); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bulle small { display: block; margin-top: 4px; font-size: 11px; opacity: .7; text-align: right; }
+  .repondre { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
+  .repondre textarea { flex: 1; }
+  .conv { cursor: pointer; }
+  .conv:hover { border-color: var(--vert); }
+  .conv.nonlu .animal { color: var(--texte); }
+  @media (max-width: 560px) { .barre .titre span { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Connexion -->
+<section id="connexion" class="cache">
+  <form class="boite" id="formConnexion">
+    <img src="logo.png" alt="">
+    <h1>VetoLuma Pro</h1>
+    <p>Les demandes de rendez-vous de vos clients</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="motdepasse">Mot de passe</label>
+    <input id="motdepasse" type="password" autocomplete="current-password" required>
+    <button class="bouton large" id="btnConnexion">Se connecter</button>
+    <div class="erreur" id="erreurConnexion"></div>
+  </form>
+</section>
+
+<!-- Tableau de bord -->
+<section id="tableau" class="cache">
+  <header>
+    <div class="barre">
+      <img src="logo.png" alt="">
+      <div class="titre"><b>VetoLuma Pro</b><span id="nomClinique"></span></div>
+      <span class="direct" id="direct">Chargement…</span>
+      <button class="lien" id="deconnexion">Se déconnecter</button>
+    </div>
+  </header>
+  <main>
+    <div class="onglets">
+      <button class="onglet actif" data-onglet="traiter">À traiter<span class="compteur cache" id="nbTraiter"></span></button>
+      <button class="onglet" data-onglet="avenir">À venir</button>
+      <button class="onglet" data-onglet="historique">Historique</button>
+      <button class="onglet" data-onglet="messages">💬 Messages<span class="compteur cache" id="nbMessages"></span></button>
+      <button class="onglet" data-onglet="abonnement">⭐ Mon abonnement</button>
+    </div>
+    <div id="liste"></div>
+  </main>
+</section>
+
+<script>
+// Projet Supabase « vetoluma ». Ces deux valeurs sont publiques ; les données
+// sont protégées par les règles de la base : un vétérinaire ne voit que les
+// demandes qui lui sont adressées.
+const SUPABASE_URL = 'https://bwpmyfefshhpfhchaxyx.supabase.co';
+const SUPABASE_CLE = 'sb_publishable_WBukMoFlxHszH_308bQCsg_NSI9hdHB';
+const VERIFICATION_SECONDES = 15;
+// Abonnement de la clinique. PHASE DE TEST : offert, aucun paiement.
+const FIN_PHASE_TEST = new Date(2027, 2, 2); // 2 mars 2027
+const PRIX_PRO_MOIS = '39 €';
+
+const $ = (id) => document.getElementById(id);
+const EMOJI = { Chien: '🐶', Chat: '🐱', Lapin: '🐰', Rongeur: '🐹', Oiseau: '🐦' };
+const ETATS = {
+  en_attente: '⏳ À confirmer',
+  confirme: '✓ Confirmé',
+  refuse: '✕ Refusé',
+  propose: '↻ Autre heure proposée',
+  annule: '✕ Annulé par le client',
+};
+
+let demandes = [];
+let onglet = 'traiter';
+let ouvert = null;          // { id, type: 'proposer' | 'refuser' }
+const nouvelles = new Set(); // demandes arrivées depuis l'ouverture de la page
+let connues = null;          // ids déjà vus (pour repérer les nouvelles)
+let minuterie = null;
+let messages = [];
+let messagesConnus = null;
+let filOuvert = null; // propriétaire de la conversation affichée
+
+// ---------- Petit client Supabase (sans bibliothèque externe) ----------
+const CLE_SESSION = 'vetoluma_pro_session';
+let session = JSON.parse(localStorage.getItem(CLE_SESSION) || 'null');
+
+function garderSession(s) {
+  session = s ? {
+    access_token: s.access_token,
+    refresh_token: s.refresh_token,
+    expire: Date.now() + (s.expires_in || 3600) * 1000,
+    user_id: s.user.id,
+  } : null;
+  if (session) localStorage.setItem(CLE_SESSION, JSON.stringify(session));
+  else localStorage.removeItem(CLE_SESSION);
+}
+
+async function auth(type, corps) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${type}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_CLE, 'Content-Type': 'application/json' },
+    body: JSON.stringify(corps),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || j.message || ('Erreur ' + r.status));
+  garderSession(j);
+}
+
+async function jeton() {
+  if (!session) throw new Error('non connecté');
+  if (Date.now() > session.expire - 60000) {
+    await auth('refresh_token', { refresh_token: session.refresh_token });
+  }
+  return session.access_token;
+}
+
+async function api(chemin, options = {}) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${chemin}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_CLE,
+      Authorization: 'Bearer ' + await jeton(),
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.message || ('Erreur ' + r.status));
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+// ---------- Outils ----------
+const echapper = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const jour = (d) => new Date(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+const jourLong = (d) => new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const heure = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const telLien = (t) => 'tel:' + String(t).replace(/[^\d+]/g, '');
+// Valeur d'un champ date-heure (heure locale) → ISO
+const versIso = (v) => new Date(v).toISOString();
+const versChamp = (d) => {
+  const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset());
+  return x.toISOString().slice(0, 16);
+};
+
+// ---------- Connexion ----------
+$('formConnexion').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('btnConnexion').disabled = true;
+  $('erreurConnexion').textContent = '';
+  try {
+    await auth('password', { email: $('email').value.trim(), password: $('motdepasse').value });
+  } catch (err) {
+    $('btnConnexion').disabled = false;
+    $('erreurConnexion').textContent = /invalid/i.test(err.message)
+      ? 'E-mail ou mot de passe incorrect.'
+      : 'Connexion impossible : ' + err.message;
+    return;
+  }
+  $('btnConnexion').disabled = false;
+  demarrer();
+});
+
+$('deconnexion').addEventListener('click', async () => {
+  try {
+    await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+      method: 'POST', headers: { apikey: SUPABASE_CLE, Authorization: 'Bearer ' + session.access_token },
+    });
+  } catch (_) {}
+  garderSession(null);
+  location.reload();
+});
+
+function montrerConnexion() {
+  $('tableau').classList.add('cache');
+  $('connexion').classList.remove('cache');
+}
+
+async function demarrer() {
+  if (!session) return montrerConnexion();
+  let pro;
+  try {
+    [pro] = await api(`pros?select=nom&user_id=eq.${session.user_id}`);
+  } catch (_) {
+    garderSession(null);
+    return montrerConnexion();
+  }
+  $('connexion').classList.add('cache');
+  $('tableau').classList.remove('cache');
+  if (!pro) {
+    $('nomClinique').textContent = '';
+    $('liste').innerHTML = `<div class="vide"><div>🔒</div>Ce compte n’est pas encore relié à une clinique.<br>
+      Contactez la personne qui vous a invité sur VetoLuma.</div>`;
+    return;
+  }
+  $('nomClinique').textContent = pro.nom;
+  await charger();
+  clearInterval(minuterie);
+  minuterie = setInterval(charger, VERIFICATION_SECONDES * 1000);
+}
+
+// ---------- Données ----------
+async function charger() {
+  let data;
+  try {
+    data = await api('demandes?select=*&order=date_souhaitee');
+  } catch (err) {
+    $('direct').classList.remove('ok');
+    $('direct').textContent = 'Hors ligne…';
+    if (!demandes.length) {
+      $('liste').innerHTML = `<div class="vide"><div>⚠️</div>Impossible de charger les demandes.<br>${echapper(err.message)}</div>`;
+    }
+    return;
+  }
+  $('direct').classList.add('ok');
+  $('direct').textContent = 'À jour ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  // Nouvelles demandes depuis la dernière vérification
+  if (connues) {
+    const arrivees = data.filter((d) => !connues.has(d.id));
+    arrivees.forEach((d) => nouvelles.add(d.id));
+    if (arrivees.length) sonner();
+  }
+  connues = new Set(data.map((d) => d.id));
+  demandes = data;
+  await chargerMessages();
+  // Ne pas effacer un formulaire en cours de saisie
+  if (!ouvert) afficher();
+}
+
+async function chargerMessages() {
+  let data;
+  try {
+    data = await api('messages?select=*&order=cree_le');
+  } catch (_) {
+    return; // table pas encore créée ou hors ligne
+  }
+  if (messagesConnus) {
+    const arrives = data.filter((m) => !messagesConnus.has(m.id) && !m.de_la_clinique);
+    if (arrives.length) sonner();
+  }
+  messagesConnus = new Set(data.map((m) => m.id));
+  messages = data;
+}
+
+// Une conversation par client (propriétaire), la plus récente en premier.
+function conversations() {
+  const parClient = new Map();
+  for (const m of messages) {
+    if (!parClient.has(m.proprietaire)) parClient.set(m.proprietaire, []);
+    parClient.get(m.proprietaire).push(m);
+  }
+  return [...parClient.entries()]
+    .map(([client, fil]) => ({ client, fil, dernier: fil[fil.length - 1] }))
+    .sort((a, b) => new Date(b.dernier.cree_le) - new Date(a.dernier.cree_le));
+}
+
+const nonLus = (fil) => fil.filter((m) => !m.de_la_clinique && !m.lu).length;
+
+function ecranMessages() {
+  const convs = conversations();
+  if (filOuvert) {
+    const c = convs.find((x) => x.client === filOuvert);
+    if (c) return ecranFil(c);
+    filOuvert = null;
+  }
+  if (!convs.length) {
+    return `<div class="vide"><div>💬</div>Aucun message pour l’instant.<br>
+      Les questions de vos clients apparaîtront ici.</div>`;
+  }
+  return convs.map((c) => {
+    const n = nonLus(c.fil);
+    const nom = c.fil.map((m) => m.proprietaire_nom).filter(Boolean).pop() || 'Client';
+    return `<article class="carte conv ${n ? 'nouvelle nonlu' : ''}" onclick="ouvrirFil('${c.client}')">
+      <div class="entete">
+        <div class="infos">
+          <div class="animal">${echapper(nom)} ${n ? `<span class="compteur">${n}</span>` : ''}</div>
+          <div class="ligne">${c.dernier.de_la_clinique ? 'Vous : ' : ''}${echapper(c.dernier.texte).slice(0, 140)}</div>
+        </div>
+        <div class="ligne">${new Date(c.dernier.cree_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function ecranFil(c) {
+  const nom = c.fil.map((m) => m.proprietaire_nom).filter(Boolean).pop() || 'Client';
+  const tel = c.fil.map((m) => m.telephone).filter(Boolean).pop();
+  const bulles = c.fil.map((m) => `<div class="bulle ${m.de_la_clinique ? 'clinique' : 'client'}">${echapper(m.texte)}
+      <small>${new Date(m.cree_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`).join('');
+  return `<div class="carte">
+    <div class="fil-entete">
+      <button class="lien" onclick="fermerFil()">← Retour</button>
+      <b>${echapper(nom)}</b>
+      ${tel ? `<a href="${telLien(tel)}">📞 ${echapper(tel)}</a>` : ''}
+    </div>
+    <div class="bulles" id="bulles">${bulles}</div>
+    <div class="repondre">
+      <textarea id="reponseMsg" rows="2" placeholder="Votre réponse…"></textarea>
+      <button class="bouton" onclick="repondre('${c.client}')">Envoyer</button>
+    </div>
+  </div>`;
+}
+
+function ouvrirFil(client) { filOuvert = client; afficher(); marquerLus(client); }
+function fermerFil() { filOuvert = null; afficher(); }
+
+async function marquerLus(client) {
+  const a = messages.filter((m) => m.proprietaire === client && !m.de_la_clinique && !m.lu);
+  if (!a.length) return;
+  a.forEach((m) => { m.lu = true; });
+  try {
+    await api(`messages?proprietaire=eq.${client}&de_la_clinique=eq.false&lu=eq.false`, {
+      method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ lu: true }),
+    });
+  } catch (_) {}
+  afficher();
+}
+
+async function repondre(client) {
+  const texte = ($('reponseMsg').value || '').trim();
+  if (!texte) return;
+  const modele = messages.filter((m) => m.proprietaire === client).pop();
+  try {
+    await api('messages', {
+      method: 'POST', headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        proprietaire: client,
+        proprietaire_nom: modele.proprietaire_nom,
+        telephone: modele.telephone,
+        veto_id: modele.veto_id,
+        veto_nom: modele.veto_nom,
+        texte,
+        de_la_clinique: true,
+      }),
+    });
+  } catch (err) {
+    alert('Message non envoyé : ' + err.message);
+    return;
+  }
+  $('reponseMsg').value = '';
+  await chargerMessages();
+  afficher();
+}
+
+async function modifier(id, champs) {
+  try {
+    await api(`demandes?id=eq.${id}`, {
+      method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(champs),
+    });
+  } catch (err) {
+    alert('Enregistrement impossible : ' + err.message);
+    return;
+  }
+  ouvert = null;
+  nouvelles.delete(id);
+  await charger();
+}
+
+// Petit son quand une demande arrive.
+function sonner() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [660, 880].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      const t = ctx.currentTime + i * 0.18;
+      g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.start(t); o.stop(t + 0.3);
+    });
+  } catch (_) {}
+}
+
+// ---------- Affichage ----------
+document.querySelectorAll('.onglet').forEach((b) => b.addEventListener('click', () => {
+  onglet = b.dataset.onglet;
+  document.querySelectorAll('.onglet').forEach((x) => x.classList.toggle('actif', x === b));
+  ouvert = null;
+  filOuvert = null;
+  afficher();
+}));
+
+function filtrer() {
+  const maintenant = Date.now();
+  const futur = (d) => new Date(d.date_souhaitee).getTime() >= maintenant - 3600e3;
+  if (onglet === 'traiter') return demandes.filter((d) => d.statut === 'en_attente' && futur(d));
+  if (onglet === 'avenir') return demandes.filter((d) => ['confirme', 'propose'].includes(d.statut) && futur(d));
+  return demandes.filter((d) => !futur(d) || ['refuse', 'annule'].includes(d.statut)).reverse();
+}
+
+function afficher() {
+  const aTraiter = demandes.filter((d) => d.statut === 'en_attente'
+    && new Date(d.date_souhaitee).getTime() >= Date.now() - 3600e3).length;
+  $('nbTraiter').textContent = aTraiter;
+  $('nbTraiter').classList.toggle('cache', aTraiter === 0);
+  const nbMsg = nonLus(messages);
+  $('nbMessages').textContent = nbMsg;
+  $('nbMessages').classList.toggle('cache', nbMsg === 0);
+  const total = aTraiter + nbMsg;
+  document.title = (total ? `(${total}) ` : '') + 'VetoLuma Pro';
+
+  if (onglet === 'abonnement') { $('liste').innerHTML = abonnement(); return; }
+  if (onglet === 'messages') {
+    // garder la réponse en cours de saisie pendant la mise à jour
+    const brouillon = $('reponseMsg')?.value;
+    const focus = document.activeElement?.id === 'reponseMsg';
+    $('liste').innerHTML = ecranMessages();
+    if ($('reponseMsg') && brouillon) $('reponseMsg').value = brouillon;
+    if (focus && $('reponseMsg')) $('reponseMsg').focus();
+    const b = $('bulles'); if (b) b.scrollTop = b.scrollHeight;
+    if (filOuvert && messages.some((m) => m.proprietaire === filOuvert && !m.de_la_clinique && !m.lu)) marquerLus(filOuvert);
+    return;
+  }
+  const liste = filtrer();
+  if (!liste.length) {
+    const textes = {
+      traiter: ['✅', 'Aucune demande à traiter.<br>Les nouvelles demandes apparaîtront ici toutes seules.'],
+      avenir: ['📅', 'Aucun rendez-vous à venir.'],
+      historique: ['🗂️', 'Rien dans l’historique pour l’instant.'],
+    }[onglet];
+    $('liste').innerHTML = `<div class="vide"><div>${textes[0]}</div>${textes[1]}</div>`;
+    return;
+  }
+  $('liste').innerHTML = liste.map(carte).join('');
+}
+
+function carte(d) {
+  const emoji = EMOJI[d.animal_espece] || '🐾';
+  const propo = d.statut === 'propose' && d.date_proposee
+    ? `<div class="ligne">Vous avez proposé : <b>${jourLong(d.date_proposee)} à ${heure(d.date_proposee)}</b> — en attente de la réponse du client.</div>` : '';
+  const msg = d.reponse ? `<div class="message">Votre message : « ${echapper(d.reponse)} »</div>` : '';
+  let actions = '';
+  if (d.statut === 'en_attente' || d.statut === 'propose') {
+    actions = `<div class="actions">
+      ${d.statut === 'en_attente' ? `<button class="bouton" onclick="confirmer('${d.id}')">✓ Confirmer</button>` : ''}
+      <button class="bouton leger" onclick="ouvrir('${d.id}','proposer')">↻ Proposer une autre heure</button>
+      <button class="bouton rouge" onclick="ouvrir('${d.id}','refuser')">Refuser</button>
+    </div>`;
+  }
+  if (ouvert && ouvert.id === d.id) actions += formulaire(d);
+  return `<article class="carte ${nouvelles.has(d.id) ? 'nouvelle' : ''}">
+    <div class="entete">
+      <div class="quand"><div class="jour">${jour(d.date_souhaitee)}</div><div class="heure">${heure(d.date_souhaitee)}</div></div>
+      <div class="infos">
+        <div class="animal">${emoji} ${echapper(d.animal_nom)} <span class="ligne">· ${echapper(d.animal_espece || '')}</span></div>
+        <div><b>${echapper(d.motif)}</b></div>
+        <div class="ligne">${echapper(d.proprietaire_nom || 'Client')}
+          ${d.telephone ? ` · <a href="${telLien(d.telephone)}">📞 ${echapper(d.telephone)}</a>` : ''}</div>
+        ${propo}${msg}
+      </div>
+      <span class="etat ${d.statut}">${ETATS[d.statut] || d.statut}</span>
+    </div>
+    ${actions}
+    <div class="recu">Demande reçue le ${new Date(d.cree_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</div>
+  </article>`;
+}
+
+function abonnement() {
+  const test = Date.now() < FIN_PHASE_TEST.getTime();
+  const fin = FIN_PHASE_TEST.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `<div class="offre">
+      <h2>VetoLuma Pro</h2>
+      <div>Les demandes de rendez-vous de vos clients, en ligne</div>
+      <div class="prix">${test ? `<s>${PRIX_PRO_MOIS}</s>` : PRIX_PRO_MOIS} <small>HT par mois</small></div>
+      ${test ? `<div class="cadeau">🎁 Offert pendant la phase de test, jusqu’au ${fin}</div>` : ''}
+    </div>
+    <div class="carte">
+      <b>Inclus dans votre abonnement</b>
+      <ul class="inclus">
+        <li>📅 Demandes de rendez-vous en ligne, sans limite</li>
+        <li>✓ Confirmer, refuser ou proposer une autre heure en un clic</li>
+        <li>📞 Nom et téléphone du client avec chaque demande</li>
+        <li>🔔 Alerte sonore à chaque nouvelle demande</li>
+        <li>💻 Accessible depuis n’importe quel ordinateur ou téléphone, sans installation</li>
+        <li>⭐ Votre clinique mise en avant dans l’appli VetoLuma</li>
+      </ul>
+      <div class="ligne">${test
+        ? 'Aucun paiement n’est demandé pendant la phase de test. Nous en reparlerons ensemble avant la fin.'
+        : 'Sans engagement, résiliable à tout moment.'}</div>
+    </div>`;
+}
+
+function formulaire(d) {
+  if (ouvert.type === 'proposer') {
+    return `<div class="formulaire">
+      <label for="nouvelleDate">Nouvelle date et heure</label>
+      <input type="datetime-local" id="nouvelleDate" value="${versChamp(d.date_proposee || d.date_souhaitee)}" step="900">
+      <label for="texte">Message au client (facultatif)</label>
+      <textarea id="texte" rows="2" placeholder="Ex. : le matin est complet, je vous propose l’après-midi."></textarea>
+      <div class="actions">
+        <button class="bouton" onclick="proposer('${d.id}')">Envoyer la proposition</button>
+        <button class="lien" onclick="fermer()">Annuler</button>
+      </div></div>`;
+  }
+  return `<div class="formulaire">
+    <label for="texte">Message au client (facultatif)</label>
+    <textarea id="texte" rows="2" placeholder="Ex. : merci d’appeler la clinique pour une urgence."></textarea>
+    <div class="actions">
+      <button class="bouton rouge" onclick="refuser('${d.id}')">Confirmer le refus</button>
+      <button class="lien" onclick="fermer()">Annuler</button>
+    </div></div>`;
+}
+
+// ---------- Actions ----------
+function ouvrir(id, type) { ouvert = { id, type }; afficher(); }
+function fermer() { ouvert = null; afficher(); }
+const texte = () => ($('texte')?.value || '').trim() || null;
+
+function confirmer(id) { modifier(id, { statut: 'confirme', date_proposee: null }); }
+function refuser(id) { modifier(id, { statut: 'refuse', reponse: texte() }); }
+function proposer(id) {
+  const v = $('nouvelleDate').value;
+  if (!v) { alert('Choisissez une date et une heure.'); return; }
+  if (new Date(v).getTime() < Date.now()) { alert('Cette date est déjà passée.'); return; }
+  modifier(id, { statut: 'propose', date_proposee: versIso(v), reponse: texte() });
+}
+
+demarrer();
+</script>
+</body>
+</html>
