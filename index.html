@@ -262,7 +262,9 @@ async function api(chemin, options = {}) {
     const j = await r.json().catch(() => ({}));
     throw new Error(j.message || ('Erreur ' + r.status));
   }
-  return r.status === 204 ? null : r.json();
+  // Certaines réponses sont vides (ex. 201 avec « return=minimal »).
+  const corps = await r.text();
+  return corps ? JSON.parse(corps) : null;
 }
 
 // ---------- Outils ----------
