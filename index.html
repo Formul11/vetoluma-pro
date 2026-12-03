@@ -52,6 +52,12 @@
   .bouton.rouge { background: #fff; color: var(--rouge); border: 1.5px solid #f0c2c0; }
   .bouton.rouge:hover { background: #fdecea; }
   .erreur { color: var(--rouge); margin-top: 12px; min-height: 1.4em; font-size: 14px; }
+  .choix-clinique {
+    display: flex; gap: 10px; align-items: flex-start; text-align: left; font-weight: 400;
+    padding: 10px 12px; margin: 6px 0; border: 1px solid #dfe8e5; border-radius: 12px; cursor: pointer;
+  }
+  .choix-clinique:has(input:checked) { border-color: var(--vert); background: var(--vert-clair); }
+  .choix-clinique input { width: auto; margin-top: 4px; }
   .liens { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; }
 
   /* Tableau de bord */
@@ -187,10 +193,8 @@
     <input id="mdpInscription" type="password" autocomplete="new-password" minlength="8" required>
     <label for="mdpInscription2">Retapez le mot de passe</label>
     <input id="mdpInscription2" type="password" autocomplete="new-password" minlength="8" required>
-    <div id="zoneCode">
-      <label for="codeInvitation">Code d’invitation</label>
-      <input id="codeInvitation" autocomplete="off" placeholder="Reçu avec le lien VetoLuma" required>
-    </div>
+    <!-- Code d'invitation : rempli tout seul par un lien d'invitation (facultatif). -->
+    <input id="codeInvitation" type="hidden">
     <button class="bouton large" id="btnInscription">Créer mon compte</button>
     <div class="erreur" id="erreurInscription"></div>
     <div class="liens"><button type="button" class="lien" onclick="voir('connexion')">J’ai déjà un compte</button></div>
@@ -248,6 +252,7 @@
       <button class="onglet" data-onglet="historique">Historique</button>
       <button class="onglet" data-onglet="messages">💬 Messages<span class="compteur cache" id="nbMessages"></span></button>
       <button class="onglet" data-onglet="abonnement">⭐ Mon abonnement</button>
+      <button class="onglet cache" data-onglet="admin">🛡️ Administration<span class="compteur cache" id="nbAdmin"></span></button>
     </div>
     <div id="liste"></div>
   </main>
@@ -295,6 +300,7 @@ function garderSession(s) {
     expire: Date.now() + (s.expires_in || 3600) * 1000,
     user_id: s.user.id,
     invitation: s.user.user_metadata?.invitation || null,
+    email: s.user.email || null,
   } : null;
   if (session) localStorage.setItem(CLE_SESSION, JSON.stringify(session));
   else localStorage.removeItem(CLE_SESSION);
@@ -434,11 +440,11 @@ $('formInscription').addEventListener('submit', async (e) => {
     $('erreurInscription').textContent = 'Les deux mots de passe ne sont pas identiques.';
     return;
   }
-  localStorage.setItem(CLE_INVITATION, code);
+  if (code) localStorage.setItem(CLE_INVITATION, code);
   $('btnInscription').disabled = true;
   try {
     const j = await authPost(`signup?redirect_to=${encodeURIComponent(ADRESSE)}`,
-      { email, password: mdp, data: { invitation: code } });
+      { email, password: mdp, data: code ? { invitation: code } : {} });
     if (j.access_token) { garderSession(j); return demarrer(); }
     message('Vérifiez vos e-mails 📩',
       `Un e-mail vient d’être envoyé à <b>${echapper(email)}</b>.<br><br>
@@ -535,22 +541,253 @@ async function demarrer() {
     garderSession(null);
     return voir('connexion');
   }
+  estAdmin = await api('rpc/est_admin', { method: 'POST', body: '{}' }).then((r) => r === true).catch(() => false);
+  aUneClinique = !!pro;
   $('connexion').classList.add('cache');
   $('tableau').classList.remove('cache');
-  if (!pro) {
+  clearInterval(minuterie);
+  if (!pro && !estAdmin) {
+    // Nouveau vétérinaire : il choisit sa clinique, puis attend la validation.
     $('nomClinique').textContent = '';
-    $('liste').innerHTML = `<div class="vide"><div>🔒</div>Ce compte n’est pas encore relié à une clinique.<br>
-      Contactez la personne qui vous a invité sur VetoLuma.</div>`;
+    document.querySelector('.onglets').classList.add('cache');
+    $('direct').classList.add('cache');
+    await ecranMaClinique();
+    minuterie = setInterval(verifierValidation, VERIFICATION_SECONDES * 1000);
     return;
   }
-  $('nomClinique').textContent = pro.nom;
+  document.querySelector('.onglets').classList.remove('cache');
+  $('direct').classList.remove('cache');
+  // Onglets de la clinique seulement si le compte en a une ; Administration
+  // seulement pour l'administrateur.
+  document.querySelectorAll('.onglet').forEach((b) => {
+    const admin = b.dataset.onglet === 'admin';
+    b.classList.toggle('cache', admin ? !estAdmin : !aUneClinique);
+  });
+  if (!aUneClinique) choisirOnglet('admin');
+  $('nomClinique').textContent = pro ? pro.nom : 'Administration';
   await charger();
-  clearInterval(minuterie);
   minuterie = setInterval(charger, VERIFICATION_SECONDES * 1000);
+}
+
+function choisirOnglet(nom) {
+  onglet = nom;
+  document.querySelectorAll('.onglet').forEach((x) => x.classList.toggle('actif', x.dataset.onglet === nom));
+}
+
+// ---------- Nouveau vétérinaire : « Ma clinique » ----------
+let estAdmin = false;
+let aUneClinique = false;
+let resultatsCliniques = [];
+let cliniqueChoisie = null;
+
+const PETITS_MOTS = new Set(['de', 'des', 'du', 'et', 'en', 'sur', 'sous', 'au', 'aux', 'a', 'à']);
+function casse(s) {
+  return String(s || '').toLowerCase().split(/(\s+|-|')/).map((m, i) =>
+    (i > 0 && PETITS_MOTS.has(m)) ? m : m.charAt(0).toUpperCase() + m.slice(1)).join('');
+}
+function joliNom(brut) {
+  let n = String(brut || 'Cabinet vétérinaire').trim();
+  n = n.replace(/^(CV|CLINIQUE VETERINAIRE|CLINIQUE VÉTÉRINAIRE)\b\s*/i, '§C ')
+       .replace(/^(CAB|CABINET VETERINAIRE|CABINET VÉTÉRINAIRE|CABINET)\b\s*(VETERINAIRE)?\s*/i, '§K ');
+  n = casse(n);
+  return n.replace(/^§c\s*/i, 'Clinique vétérinaire ').replace(/^§k\s*/i, 'Cabinet vétérinaire ').trim();
+}
+
+async function chercherCliniques(q) {
+  const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?per_page=20&activite_principale=75.00Z&q='
+    + encodeURIComponent(q));
+  if (!r.ok) throw new Error('annuaire indisponible');
+  const j = await r.json();
+  const liste = [];
+  const vus = new Set();
+  for (const e of j.results || []) {
+    const etabs = (e.matching_etablissements || []).length ? e.matching_etablissements : [e.siege].filter(Boolean);
+    for (const et of etabs) {
+      if (et.etat_administratif !== 'A' || vus.has(et.siret)) continue;
+      vus.add(et.siret);
+      const brut = (et.liste_enseignes || [])[0] || et.nom_commercial || e.nom_complet;
+      liste.push({
+        id: 'siret-' + et.siret,
+        nom: joliNom(brut),
+        commune: casse(et.libelle_commune || ''),
+        adresse: casse(et.adresse || ''),
+      });
+    }
+  }
+  return liste;
+}
+
+async function ecranMaClinique(forcerFormulaire = false) {
+  let demande = null;
+  try { [demande] = await api(`demandes_pro?select=*&user_id=eq.${session.user_id}`); } catch (_) {}
+  if (demande && demande.statut === 'en_attente' && !forcerFormulaire) {
+    $('liste').innerHTML = `<div class="carte" style="text-align:center;max-width:560px;margin:30px auto">
+      <div style="font-size:44px">⏳</div>
+      <h2 style="margin:6px 0">Demande envoyée</h2>
+      <p>Votre demande pour <b>${echapper(demande.clinique_nom)}</b> est en cours de validation par l’équipe VetoLuma.</p>
+      <p class="ligne">Cette page s’ouvrira toute seule sur votre tableau de bord dès qu’elle sera validée :
+        vous pouvez la laisser ouverte.</p>
+      <button class="lien" onclick="nouvelleDemande()">Je me suis trompé de clinique</button>
+    </div>`;
+    return;
+  }
+  const refus = demande && demande.statut === 'refusee' && !forcerFormulaire
+    ? `<div class="message" style="color:var(--rouge);font-style:normal">Votre demande pour ${echapper(demande.clinique_nom)} n’a pas été acceptée. Vérifiez la clinique choisie, ou contactez l’équipe VetoLuma.</div>` : '';
+  $('liste').innerHTML = `<div class="carte" style="max-width:620px;margin:10px auto">
+    <h2 style="margin:0 0 4px">Bienvenue sur VetoLuma Pro 👋</h2>
+    <p class="ligne" style="margin-top:0">Dernière étape : indiquez votre clinique. L’équipe VetoLuma vérifie
+      puis active votre accès (vous verrez alors les demandes de vos clients).</p>
+    ${refus}
+    <label for="nomPersonne">Votre nom et prénom</label>
+    <input id="nomPersonne" value="${echapper(demande?.nom_personne || '')}" autocomplete="name">
+    <label for="telPersonne">Téléphone de la clinique</label>
+    <input id="telPersonne" type="tel" value="${echapper(demande?.telephone || '')}" autocomplete="tel">
+    <label for="rechClinique">Votre clinique (nom ou ville)</label>
+    <div class="repondre" style="margin-top:0">
+      <input id="rechClinique" placeholder="Ex. Clos des Potiers, ou Soufflenheim"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();lancerRecherche()}">
+      <button class="bouton" onclick="lancerRecherche()">Rechercher</button>
+    </div>
+    <div id="resultatsCliniques" style="margin-top:10px"></div>
+    <button class="bouton large" id="btnDemandePro" onclick="envoyerDemandePro()" disabled>Envoyer ma demande</button>
+    <div class="erreur" id="erreurDemandePro"></div>
+  </div>`;
+}
+
+async function lancerRecherche() {
+  const q = $('rechClinique').value.trim();
+  if (q.length < 3) return;
+  const zone = $('resultatsCliniques');
+  zone.innerHTML = '<div class="ligne">Recherche…</div>';
+  try {
+    resultatsCliniques = await chercherCliniques(q);
+  } catch (_) {
+    zone.innerHTML = '<div class="erreur">L’annuaire ne répond pas, réessayez dans un instant.</div>';
+    return;
+  }
+  cliniqueChoisie = null;
+  $('btnDemandePro').disabled = true;
+  zone.innerHTML = resultatsCliniques.length
+    ? resultatsCliniques.map((c, i) => `<label class="choix-clinique">
+        <input type="radio" name="clinique" onchange="choisirClinique(${i})">
+        <span><b>${echapper(c.nom)}</b><br><span class="ligne">${echapper(c.adresse)}</span></span>
+      </label>`).join('')
+    : '<div class="ligne">Aucune clinique trouvée. Essayez avec la ville, ou une partie du nom.</div>';
+}
+
+function choisirClinique(i) {
+  cliniqueChoisie = resultatsCliniques[i];
+  $('btnDemandePro').disabled = false;
+}
+
+async function envoyerDemandePro() {
+  const nom = $('nomPersonne').value.trim();
+  const tel = $('telPersonne').value.trim();
+  $('erreurDemandePro').textContent = '';
+  if (nom.length < 2) { $('erreurDemandePro').textContent = 'Indiquez votre nom et prénom.'; return; }
+  if (!cliniqueChoisie) { $('erreurDemandePro').textContent = 'Choisissez votre clinique dans la liste.'; return; }
+  $('btnDemandePro').disabled = true;
+  try {
+    await api('demandes_pro?on_conflict=user_id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        user_id: session.user_id,
+        email: session.email || null,
+        nom_personne: nom,
+        telephone: tel || null,
+        clinique_nom: cliniqueChoisie.commune ? `${cliniqueChoisie.nom} – ${cliniqueChoisie.commune}` : cliniqueChoisie.nom,
+        veto_id: cliniqueChoisie.id,
+        adresse: cliniqueChoisie.adresse,
+        statut: 'en_attente',
+        cree_le: new Date().toISOString(),
+        traite_le: null,
+      }),
+    });
+  } catch (err) {
+    $('btnDemandePro').disabled = false;
+    $('erreurDemandePro').textContent = 'Envoi impossible : ' + err.message;
+    return;
+  }
+  await ecranMaClinique();
+}
+
+// « Je me suis trompé de clinique » : le formulaire réapparaît ; la nouvelle
+// demande remplacera l'ancienne.
+function nouvelleDemande() { ecranMaClinique(true); }
+
+// Toutes les 15 secondes pendant l'attente : accès validé → tableau de bord ;
+// refusé → le message s'affiche (sans effacer un formulaire en cours).
+async function verifierValidation() {
+  try {
+    const [pro] = await api(`pros?select=nom&user_id=eq.${session.user_id}`);
+    if (pro) { sonner(); demarrer(); return; }
+    if (!$('nomPersonne')) await ecranMaClinique();
+  } catch (_) {}
+}
+
+// ---------- Administration : demandes d'inscription des vétérinaires ----------
+let demandesPro = [];
+let demandesProConnues = null;
+
+async function chargerDemandesPro() {
+  if (!estAdmin) return;
+  let data;
+  try { data = await api('demandes_pro?select=*&order=cree_le.desc'); } catch (_) { return; }
+  const enAttente = data.filter((d) => d.statut === 'en_attente');
+  if (demandesProConnues && enAttente.some((d) => !demandesProConnues.has(d.user_id + d.cree_le))) sonner();
+  demandesProConnues = new Set(enAttente.map((d) => d.user_id + d.cree_le));
+  demandesPro = data;
+}
+
+function ecranAdmin() {
+  const attente = demandesPro.filter((d) => d.statut === 'en_attente');
+  const traitees = demandesPro.filter((d) => d.statut !== 'en_attente');
+  const carteDemande = (d) => `<article class="carte ${d.statut === 'en_attente' ? 'nouvelle' : ''}">
+    <div class="entete">
+      <div class="infos">
+        <div class="animal">🩺 ${echapper(d.nom_personne)}</div>
+        <div><b>${echapper(d.clinique_nom)}</b></div>
+        <div class="ligne">${echapper(d.adresse || '')}</div>
+        <div class="ligne">✉️ ${echapper(d.email || '—')}${d.telephone ? ` · <a href="${telLien(d.telephone)}">📞 ${echapper(d.telephone)}</a>` : ''}</div>
+        <div class="ligne" style="font-size:13px">Annuaire officiel : ${echapper(d.veto_id.replace('siret-', 'SIRET '))}</div>
+      </div>
+      <span class="etat ${d.statut === 'acceptee' ? 'confirme' : d.statut === 'refusee' ? 'refuse' : 'en_attente'}">${
+        { en_attente: '⏳ À valider', acceptee: '✓ Acceptée', refusee: '✕ Refusée' }[d.statut]}</span>
+    </div>
+    ${d.statut === 'en_attente' ? `<div class="actions">
+      <button class="bouton" onclick="deciderPro('${d.user_id}', true)">✓ Accepter</button>
+      <button class="bouton rouge" onclick="deciderPro('${d.user_id}', false)">Refuser</button>
+    </div>` : ''}
+    <div class="recu">Demande du ${new Date(d.cree_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</div>
+  </article>`;
+  return `<p class="ligne" style="margin-top:0">Avant d’accepter, vérifiez que la personne travaille bien dans
+      cette clinique (par exemple en appelant la clinique).</p>
+    ${attente.length ? attente.map(carteDemande).join('') : `<div class="vide"><div>✅</div>Aucune inscription à valider.</div>`}
+    ${traitees.length ? `<h3 style="margin:24px 0 10px">Déjà traitées</h3>${traitees.map(carteDemande).join('')}` : ''}`;
+}
+
+async function deciderPro(user, accepter) {
+  if (!accepter && !confirm('Refuser cette inscription ?')) return;
+  try {
+    await api('rpc/decider_demande_pro', { method: 'POST', body: JSON.stringify({ p_user: user, accepter }) });
+  } catch (err) {
+    alert('Impossible : ' + err.message);
+    return;
+  }
+  await chargerDemandesPro();
+  afficher();
 }
 
 // ---------- Données ----------
 async function charger() {
+  await chargerDemandesPro();
+  if (!aUneClinique) {
+    $('direct').classList.add('ok');
+    $('direct').textContent = 'À jour ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    afficher();
+    return;
+  }
   let data;
   try {
     data = await api('demandes?select=*&order=date_souhaitee');
@@ -818,9 +1055,13 @@ function afficher() {
   const nbMsg = nonLus(messages);
   $('nbMessages').textContent = nbMsg;
   $('nbMessages').classList.toggle('cache', nbMsg === 0);
-  const total = aTraiter + nbMsg;
+  const nbAdmin = demandesPro.filter((d) => d.statut === 'en_attente').length;
+  $('nbAdmin').textContent = nbAdmin;
+  $('nbAdmin').classList.toggle('cache', nbAdmin === 0);
+  const total = aTraiter + nbMsg + nbAdmin;
   document.title = (total ? `(${total}) ` : '') + 'VetoLuma Pro';
 
+  if (onglet === 'admin') { $('liste').innerHTML = ecranAdmin(); return; }
   if (onglet === 'abonnement') { $('liste').innerHTML = abonnement(); return; }
   if (onglet === 'messages') {
     // garder la réponse en cours de saisie pendant la mise à jour
@@ -987,7 +1228,6 @@ montrerInstallation();
   if (code) {
     localStorage.setItem(CLE_INVITATION, code.trim().toUpperCase());
     $('codeInvitation').value = code.trim().toUpperCase();
-    $('zoneCode').classList.add('cache');
     $('inscriptionClinique').textContent = 'Vous êtes invité sur VetoLuma Pro : choisissez votre e-mail et votre mot de passe.';
   } else if (localStorage.getItem(CLE_INVITATION)) {
     $('codeInvitation').value = localStorage.getItem(CLE_INVITATION);
