@@ -133,6 +133,11 @@
   .bulle small { display: block; margin-top: 4px; font-size: 11px; opacity: .7; text-align: right; }
   .repondre { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
   .repondre textarea { flex: 1; }
+  .piece { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 10px;
+    border-radius: 10px; background: rgba(255,255,255,.2); color: inherit; font-weight: 600;
+    cursor: pointer; border: 0; text-align: left; }
+  .bulle.client .piece { background: #eef4f2; }
+  .joint { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--vert-fonce); }
   .conv { cursor: pointer; }
   .conv:hover { border-color: var(--vert); }
   .conv.nonlu .animal { color: var(--texte); }
@@ -417,6 +422,7 @@ function ecranFil(c) {
   const nom = c.fil.map((m) => m.proprietaire_nom).filter(Boolean).pop() || 'Client';
   const tel = c.fil.map((m) => m.telephone).filter(Boolean).pop();
   const bulles = c.fil.map((m) => `<div class="bulle ${m.de_la_clinique ? 'clinique' : 'client'}">${echapper(m.texte)}
+      ${m.piece_chemin ? `<br><button class="piece" onclick="ouvrirPiece('${echapper(m.piece_chemin)}')">${m.piece_type === 'application/pdf' ? '📄' : '🖼️'} ${echapper(m.piece_nom || 'Document')}</button>` : ''}
       <small>${new Date(m.cree_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`).join('');
   return `<div class="carte">
     <div class="fil-entete">
@@ -426,14 +432,18 @@ function ecranFil(c) {
     </div>
     <div class="bulles" id="bulles">${bulles}</div>
     <div class="repondre">
+      <button class="bouton leger" title="Joindre une photo ou un PDF" onclick="$('fichierPiece').click()">📎</button>
       <textarea id="reponseMsg" rows="2" placeholder="Votre réponse…"></textarea>
-      <button class="bouton" onclick="repondre('${c.client}')">Envoyer</button>
+      <button class="bouton" id="btnEnvoyer" onclick="repondre('${c.client}')">Envoyer</button>
     </div>
+    <div class="joint ${pieceChoisie ? '' : 'cache'}" id="joint">📎 <span id="jointNom">${echapper(pieceChoisie?.name || '')}</span>
+      <button class="lien" onclick="retirerPiece()">Retirer</button></div>
+    <input type="file" id="fichierPiece" class="cache" accept="image/*,application/pdf" onchange="choisirPiece(this)">
   </div>`;
 }
 
 function ouvrirFil(client) { filOuvert = client; afficher(); marquerLus(client); }
-function fermerFil() { filOuvert = null; afficher(); }
+function fermerFil() { filOuvert = null; pieceChoisie = null; afficher(); }
 
 async function marquerLus(client) {
   const a = messages.filter((m) => m.proprietaire === client && !m.de_la_clinique && !m.lu);
@@ -447,10 +457,75 @@ async function marquerLus(client) {
   afficher();
 }
 
+// ---------- Pièces jointes (photo ou PDF) ----------
+let pieceChoisie = null;
+const TAILLE_MAX = 10 * 1024 * 1024;
+
+function choisirPiece(input) {
+  const f = input.files[0];
+  input.value = '';
+  if (!f) return;
+  if (!/^image\/|^application\/pdf$/.test(f.type)) { alert('Choisissez une photo ou un PDF.'); return; }
+  if (f.size > TAILLE_MAX) { alert('Ce fichier est trop gros (10 Mo maximum).'); return; }
+  pieceChoisie = f;
+  $('jointNom').textContent = f.name;
+  $('joint').classList.remove('cache');
+}
+
+function retirerPiece() {
+  pieceChoisie = null;
+  $('joint').classList.add('cache');
+}
+
+async function deposer(client, f) {
+  const ext = (f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+  const chemin = `${client}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/pieces/${chemin}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_CLE, Authorization: 'Bearer ' + await jeton(), 'Content-Type': f.type },
+    body: f,
+  });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.message || j.error || ('Erreur ' + r.status));
+  }
+  return chemin;
+}
+
+async function ouvrirPiece(chemin) {
+  const fenetre = window.open('', '_blank');
+  try {
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/pieces/${chemin}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_CLE, Authorization: 'Bearer ' + await jeton(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ expiresIn: 3600 }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.message || ('Erreur ' + r.status));
+    fenetre.location = `${SUPABASE_URL}/storage/v1${j.signedURL}`;
+  } catch (err) {
+    fenetre?.close();
+    alert('Impossible d’ouvrir le document : ' + err.message);
+  }
+}
+
 async function repondre(client) {
-  const texte = ($('reponseMsg').value || '').trim();
-  if (!texte) return;
+  let texte = ($('reponseMsg').value || '').trim();
+  const piece = pieceChoisie;
+  if (!texte && !piece) return;
   const modele = messages.filter((m) => m.proprietaire === client).pop();
+  $('btnEnvoyer').disabled = true;
+  let joint = {};
+  if (piece) {
+    try {
+      joint = { piece_chemin: await deposer(client, piece), piece_nom: piece.name, piece_type: piece.type };
+    } catch (err) {
+      $('btnEnvoyer').disabled = false;
+      alert('Document non envoyé : ' + err.message);
+      return;
+    }
+    if (!texte) texte = '📎 ' + piece.name;
+  }
   try {
     await api('messages', {
       method: 'POST', headers: { Prefer: 'return=minimal' },
@@ -460,15 +535,18 @@ async function repondre(client) {
         telephone: modele.telephone,
         veto_id: modele.veto_id,
         veto_nom: modele.veto_nom,
-        texte,
+        texte: texte.slice(0, 4000),
         de_la_clinique: true,
+        ...joint,
       }),
     });
   } catch (err) {
+    $('btnEnvoyer').disabled = false;
     alert('Message non envoyé : ' + err.message);
     return;
   }
   $('reponseMsg').value = '';
+  pieceChoisie = null;
   await chargerMessages();
   afficher();
 }
