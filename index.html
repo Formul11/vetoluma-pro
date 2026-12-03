@@ -52,12 +52,6 @@
   .bouton.rouge { background: #fff; color: var(--rouge); border: 1.5px solid #f0c2c0; }
   .bouton.rouge:hover { background: #fdecea; }
   .erreur { color: var(--rouge); margin-top: 12px; min-height: 1.4em; font-size: 14px; }
-  .choix-clinique {
-    display: flex; gap: 10px; align-items: flex-start; text-align: left; font-weight: 400;
-    padding: 10px 12px; margin: 6px 0; border: 1px solid #dfe8e5; border-radius: 12px; cursor: pointer;
-  }
-  .choix-clinique:has(input:checked) { border-color: var(--vert); background: var(--vert-clair); }
-  .choix-clinique input { width: auto; margin-top: 4px; }
   .liens { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; }
 
   /* Tableau de bord */
@@ -577,7 +571,6 @@ function choisirOnglet(nom) {
 // ---------- Nouveau vétérinaire : « Ma clinique » ----------
 let estAdmin = false;
 let aUneClinique = false;
-let resultatsCliniques = [];
 let cliniqueChoisie = null;
 
 const PETITS_MOTS = new Set(['de', 'des', 'du', 'et', 'en', 'sur', 'sous', 'au', 'aux', 'a', 'à']);
@@ -585,39 +578,8 @@ function casse(s) {
   return String(s || '').toLowerCase().split(/(\s+|-|')/).map((m, i) =>
     (i > 0 && PETITS_MOTS.has(m)) ? m : m.charAt(0).toUpperCase() + m.slice(1)).join('');
 }
-function joliNom(brut) {
-  let n = String(brut || 'Cabinet vétérinaire').trim();
-  n = n.replace(/^(CV|CLINIQUE VETERINAIRE|CLINIQUE VÉTÉRINAIRE)\b\s*/i, '§C ')
-       .replace(/^(CAB|CABINET VETERINAIRE|CABINET VÉTÉRINAIRE|CABINET)\b\s*(VETERINAIRE)?\s*/i, '§K ');
-  n = casse(n);
-  return n.replace(/^§c\s*/i, 'Clinique vétérinaire ').replace(/^§k\s*/i, 'Cabinet vétérinaire ').trim();
-}
-
-async function chercherCliniques(q) {
-  const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?per_page=20&activite_principale=75.00Z&q='
-    + encodeURIComponent(q));
-  if (!r.ok) throw new Error('annuaire indisponible');
-  const j = await r.json();
-  const liste = [];
-  const vus = new Set();
-  for (const e of j.results || []) {
-    const etabs = (e.matching_etablissements || []).length ? e.matching_etablissements : [e.siege].filter(Boolean);
-    for (const et of etabs) {
-      if (et.etat_administratif !== 'A' || vus.has(et.siret)) continue;
-      vus.add(et.siret);
-      const brut = (et.liste_enseignes || [])[0] || et.nom_commercial || e.nom_complet;
-      liste.push({
-        id: 'siret-' + et.siret,
-        nom: joliNom(brut),
-        commune: casse(et.libelle_commune || ''),
-        adresse: casse(et.adresse || ''),
-      });
-    }
-  }
-  return liste;
-}
-
 async function ecranMaClinique(forcerFormulaire = false) {
+  cliniqueChoisie = null;
   let demande = null;
   try { [demande] = await api(`demandes_pro?select=*&user_id=eq.${session.user_id}`); } catch (_) {}
   if (demande && demande.statut === 'en_attente' && !forcerFormulaire) {
@@ -642,42 +604,77 @@ async function ecranMaClinique(forcerFormulaire = false) {
     <input id="nomPersonne" value="${echapper(demande?.nom_personne || '')}" autocomplete="name">
     <label for="telPersonne">Téléphone de la clinique</label>
     <input id="telPersonne" type="tel" value="${echapper(demande?.telephone || '')}" autocomplete="tel">
-    <label for="rechClinique">Votre clinique (nom ou ville)</label>
-    <div class="repondre" style="margin-top:0">
-      <input id="rechClinique" placeholder="Ex. Clos des Potiers, ou Soufflenheim"
-        onkeydown="if(event.key==='Enter'){event.preventDefault();lancerRecherche()}">
-      <button class="bouton" onclick="lancerRecherche()">Rechercher</button>
+    <label for="mNom">Nom de la clinique</label>
+    <input id="mNom" value="${echapper((demande?.clinique_nom || '').split(' – ')[0])}" placeholder="Ex. Clinique vétérinaire des Tilleuls">
+    <label for="mAdresse">Adresse (numéro et rue)</label>
+    <input id="mAdresse" autocomplete="street-address" placeholder="Ex. 12 rue de la Gare">
+    <div style="display:flex;gap:10px">
+      <div style="flex:1"><label for="mCp">Code postal</label><input id="mCp" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+      <div style="flex:2"><label for="mVille">Ville</label><input id="mVille" autocomplete="address-level2"></div>
     </div>
-    <div id="resultatsCliniques" style="margin-top:10px"></div>
-    <button class="bouton large" id="btnDemandePro" onclick="envoyerDemandePro()" disabled>Envoyer ma demande</button>
+    <button class="bouton large" id="btnDemandePro" onclick="envoyerDemandePro()">Envoyer ma demande</button>
     <div class="erreur" id="erreurDemandePro"></div>
   </div>`;
 }
 
-async function lancerRecherche() {
-  const q = $('rechClinique').value.trim();
-  if (q.length < 3) return;
-  const zone = $('resultatsCliniques');
-  zone.innerHTML = '<div class="ligne">Recherche…</div>';
+// Place l'adresse sur la carte (Base Adresse Nationale, service public gratuit).
+async function geolocaliser(adresse) {
   try {
-    resultatsCliniques = await chercherCliniques(q);
+    const r = await fetch('https://api-adresse.data.gouv.fr/search/?limit=1&q=' + encodeURIComponent(adresse));
+    const f = (await r.json()).features?.[0];
+    if (!f || f.properties.score < 0.4) return null;
+    return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
   } catch (_) {
-    zone.innerHTML = '<div class="erreur">L’annuaire ne répond pas, réessayez dans un instant.</div>';
-    return;
+    return null;
   }
-  cliniqueChoisie = null;
-  $('btnDemandePro').disabled = true;
-  zone.innerHTML = resultatsCliniques.length
-    ? resultatsCliniques.map((c, i) => `<label class="choix-clinique">
-        <input type="radio" name="clinique" onchange="choisirClinique(${i})">
-        <span><b>${echapper(c.nom)}</b><br><span class="ligne">${echapper(c.adresse)}</span></span>
-      </label>`).join('')
-    : '<div class="ligne">Aucune clinique trouvée. Essayez avec la ville, ou une partie du nom.</div>';
 }
 
-function choisirClinique(i) {
-  cliniqueChoisie = resultatsCliniques[i];
-  $('btnDemandePro').disabled = false;
+function distanceKm(a, b, c, d) {
+  const r = Math.PI / 180;
+  const x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+
+// En coulisse : y a-t-il une clinique vétérinaire officielle à cette adresse ?
+// Si oui, on reprend son numéro officiel (SIRET) : c'est celui sous lequel
+// l'appli des propriétaires la trouve. Sinon : null.
+async function cliniqueOfficielleA(lat, lon) {
+  try {
+    const r = await fetch(`https://recherche-entreprises.api.gouv.fr/near_point?lat=${lat}&long=${lon}`
+      + '&radius=0.5&activite_principale=75.00Z&per_page=25');
+    if (!r.ok) return null;
+    let meilleure = null;
+    for (const e of (await r.json()).results || []) {
+      for (const et of e.matching_etablissements || []) {
+        if (et.etat_administratif !== 'A') continue;
+        const km = distanceKm(lat, lon, Number(et.latitude), Number(et.longitude));
+        if (km < 0.15 && (!meilleure || km < meilleure.km)) meilleure = { siret: et.siret, km };
+      }
+    }
+    return meilleure && meilleure.siret;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function cliniqueSaisie() {
+  const nom = $('mNom').value.trim();
+  const rue = $('mAdresse').value.trim();
+  const cp = $('mCp').value.trim();
+  const ville = casse($('mVille').value.trim());
+  if (nom.length < 3) throw new Error('Indiquez le nom de la clinique.');
+  if (!rue || !/^\d{5}$/.test(cp) || !ville) throw new Error('Indiquez l’adresse complète (rue, code postal et ville).');
+  const position = await geolocaliser(`${rue} ${cp} ${ville}`);
+  if (!position) throw new Error('Adresse introuvable : vérifiez la rue, le code postal et la ville.');
+  const siret = await cliniqueOfficielleA(position.lat, position.lon);
+  return {
+    id: siret ? 'siret-' + siret : 'pro-' + crypto.randomUUID(),
+    nom, commune: ville,
+    adresse: `${rue}, ${cp} ${ville}`,
+    ville: `${cp} ${ville}`,
+    ...position,
+    horsAnnuaire: !siret,
+  };
 }
 
 async function envoyerDemandePro() {
@@ -685,8 +682,16 @@ async function envoyerDemandePro() {
   const tel = $('telPersonne').value.trim();
   $('erreurDemandePro').textContent = '';
   if (nom.length < 2) { $('erreurDemandePro').textContent = 'Indiquez votre nom et prénom.'; return; }
-  if (!cliniqueChoisie) { $('erreurDemandePro').textContent = 'Choisissez votre clinique dans la liste.'; return; }
   $('btnDemandePro').disabled = true;
+  $('btnDemandePro').textContent = 'Vérification de l’adresse…';
+  try {
+    cliniqueChoisie = await cliniqueSaisie();
+  } catch (err) {
+    $('btnDemandePro').disabled = false;
+    $('btnDemandePro').textContent = 'Envoyer ma demande';
+    $('erreurDemandePro').textContent = err.message;
+    return;
+  }
   try {
     await api('demandes_pro?on_conflict=user_id', {
       method: 'POST',
@@ -699,6 +704,10 @@ async function envoyerDemandePro() {
         clinique_nom: cliniqueChoisie.commune ? `${cliniqueChoisie.nom} – ${cliniqueChoisie.commune}` : cliniqueChoisie.nom,
         veto_id: cliniqueChoisie.id,
         adresse: cliniqueChoisie.adresse,
+        ville: cliniqueChoisie.ville || null,
+        lat: cliniqueChoisie.lat || null,
+        lon: cliniqueChoisie.lon || null,
+        hors_annuaire: !!cliniqueChoisie.horsAnnuaire,
         statut: 'en_attente',
         cree_le: new Date().toISOString(),
         traite_le: null,
@@ -706,6 +715,7 @@ async function envoyerDemandePro() {
     });
   } catch (err) {
     $('btnDemandePro').disabled = false;
+    $('btnDemandePro').textContent = 'Envoyer ma demande';
     $('erreurDemandePro').textContent = 'Envoi impossible : ' + err.message;
     return;
   }
@@ -750,7 +760,9 @@ function ecranAdmin() {
         <div><b>${echapper(d.clinique_nom)}</b></div>
         <div class="ligne">${echapper(d.adresse || '')}</div>
         <div class="ligne">✉️ ${echapper(d.email || '—')}${d.telephone ? ` · <a href="${telLien(d.telephone)}">📞 ${echapper(d.telephone)}</a>` : ''}</div>
-        <div class="ligne" style="font-size:13px">Annuaire officiel : ${echapper(d.veto_id.replace('siret-', 'SIRET '))}</div>
+        <div class="ligne" style="font-size:13px">${d.hors_annuaire
+          ? '⚠️ <b>Clinique absente de l’annuaire officiel</b> (adresse saisie à la main) : vérifiez-la bien.'
+          : 'Annuaire officiel : ' + echapper(d.veto_id.replace('siret-', 'SIRET '))}</div>
       </div>
       <span class="etat ${d.statut === 'acceptee' ? 'confirme' : d.statut === 'refusee' ? 'refuse' : 'en_attente'}">${
         { en_attente: '⏳ À valider', acceptee: '✓ Acceptée', refusee: '✕ Refusée' }[d.statut]}</span>
