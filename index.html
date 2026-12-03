@@ -52,6 +52,7 @@
   .bouton.rouge { background: #fff; color: var(--rouge); border: 1.5px solid #f0c2c0; }
   .bouton.rouge:hover { background: #fdecea; }
   .erreur { color: var(--rouge); margin-top: 12px; min-height: 1.4em; font-size: 14px; }
+  .liens { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; }
 
   /* Tableau de bord */
   header {
@@ -168,8 +169,65 @@
     <input id="motdepasse" type="password" autocomplete="current-password" required>
     <button class="bouton large" id="btnConnexion">Se connecter</button>
     <div class="erreur" id="erreurConnexion"></div>
+    <div class="liens">
+      <button type="button" class="lien" onclick="voir('inscription')">Nouveau membre ? Créer mon compte</button>
+      <button type="button" class="lien" onclick="voir('oubli')">Mot de passe oublié ?</button>
+    </div>
     <div class="installer cache" id="installerConnexion"></div>
   </form>
+
+  <!-- Nouveau membre -->
+  <form class="boite cache" id="formInscription">
+    <img src="logo.png" alt="">
+    <h1>Nouveau membre</h1>
+    <p id="inscriptionClinique">Créez le compte de votre clinique</p>
+    <label for="emailInscription">Votre e-mail</label>
+    <input id="emailInscription" type="email" autocomplete="username" required>
+    <label for="mdpInscription">Choisissez un mot de passe (8 caractères minimum)</label>
+    <input id="mdpInscription" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="mdpInscription2">Retapez le mot de passe</label>
+    <input id="mdpInscription2" type="password" autocomplete="new-password" minlength="8" required>
+    <div id="zoneCode">
+      <label for="codeInvitation">Code d’invitation</label>
+      <input id="codeInvitation" autocomplete="off" placeholder="Reçu avec le lien VetoLuma" required>
+    </div>
+    <button class="bouton large" id="btnInscription">Créer mon compte</button>
+    <div class="erreur" id="erreurInscription"></div>
+    <div class="liens"><button type="button" class="lien" onclick="voir('connexion')">J’ai déjà un compte</button></div>
+  </form>
+
+  <!-- Mot de passe oublié -->
+  <form class="boite cache" id="formOubli">
+    <img src="logo.png" alt="">
+    <h1>Mot de passe oublié</h1>
+    <p>Recevez un lien par e-mail pour en choisir un nouveau</p>
+    <label for="emailOubli">Votre e-mail</label>
+    <input id="emailOubli" type="email" autocomplete="username" required>
+    <button class="bouton large" id="btnOubli">Recevoir le lien</button>
+    <div class="erreur" id="erreurOubli"></div>
+    <div class="liens"><button type="button" class="lien" onclick="voir('connexion')">Retour à la connexion</button></div>
+  </form>
+
+  <!-- Nouveau mot de passe (après le lien reçu par e-mail) -->
+  <form class="boite cache" id="formNouveauMdp">
+    <img src="logo.png" alt="">
+    <h1>Nouveau mot de passe</h1>
+    <p>Choisissez votre nouveau mot de passe</p>
+    <label for="nouveauMdp">Nouveau mot de passe (8 caractères minimum)</label>
+    <input id="nouveauMdp" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="nouveauMdp2">Retapez-le</label>
+    <input id="nouveauMdp2" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="bouton large" id="btnNouveauMdp">Enregistrer</button>
+    <div class="erreur" id="erreurNouveauMdp"></div>
+  </form>
+
+  <!-- Message (vérifier sa boîte mail…) -->
+  <div class="boite cache" id="boiteMessage">
+    <img src="logo.png" alt="">
+    <h1 id="messageTitre"></h1>
+    <p id="messageTexte" style="margin-bottom:0"></p>
+    <div class="liens"><button type="button" class="lien" onclick="voir('connexion')">Retour à la connexion</button></div>
+  </div>
 </section>
 
 <!-- Tableau de bord -->
@@ -236,6 +294,7 @@ function garderSession(s) {
     refresh_token: s.refresh_token,
     expire: Date.now() + (s.expires_in || 3600) * 1000,
     user_id: s.user.id,
+    invitation: s.user.user_metadata?.invitation || null,
   } : null;
   if (session) localStorage.setItem(CLE_SESSION, JSON.stringify(session));
   else localStorage.removeItem(CLE_SESSION);
@@ -304,7 +363,9 @@ $('formConnexion').addEventListener('submit', async (e) => {
     $('btnConnexion').disabled = false;
     $('erreurConnexion').textContent = /invalid/i.test(err.message)
       ? 'E-mail ou mot de passe incorrect.'
-      : 'Connexion impossible : ' + err.message;
+      : /not confirmed/i.test(err.message)
+        ? 'Compte pas encore activé : cliquez sur le lien reçu par e-mail.'
+        : 'Connexion impossible : ' + err.message;
     return;
   }
   $('btnConnexion').disabled = false;
@@ -326,14 +387,153 @@ function montrerConnexion() {
   $('connexion').classList.remove('cache');
 }
 
+// ---------- Nouveau membre, mot de passe oublié ----------
+// Adresse de cette page : les liens envoyés par e-mail y ramènent.
+const ADRESSE = location.origin + location.pathname;
+const CLE_INVITATION = 'vetoluma_invitation';
+
+function voir(ecran) {
+  const ids = { connexion: 'formConnexion', inscription: 'formInscription', oubli: 'formOubli',
+    nouveauMdp: 'formNouveauMdp', message: 'boiteMessage' };
+  for (const [nom, id] of Object.entries(ids)) $(id).classList.toggle('cache', nom !== ecran);
+  montrerConnexion();
+}
+
+function message(titre, texte) {
+  $('messageTitre').textContent = titre;
+  $('messageTexte').innerHTML = texte;
+  voir('message');
+}
+
+async function authPost(chemin, corps, avecJeton = false) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/${chemin}`, {
+    method: avecJeton ? 'PUT' : 'POST',
+    headers: {
+      apikey: SUPABASE_CLE, 'Content-Type': 'application/json',
+      ...(avecJeton ? { Authorization: 'Bearer ' + await jeton() } : {}),
+    },
+    body: JSON.stringify(corps),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const m = j.msg || j.error_description || j.message || ('Erreur ' + r.status);
+    if (/rate limit|security purposes/i.test(m)) throw new Error('Trop d’essais : patientez quelques minutes puis réessayez.');
+    if (/password/i.test(m) && /least|short|weak/i.test(m)) throw new Error('Mot de passe trop simple : 8 caractères minimum.');
+    throw new Error(m);
+  }
+  return j;
+}
+
+$('formInscription').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('emailInscription').value.trim();
+  const mdp = $('mdpInscription').value;
+  const code = $('codeInvitation').value.trim().toUpperCase();
+  $('erreurInscription').textContent = '';
+  if (mdp !== $('mdpInscription2').value) {
+    $('erreurInscription').textContent = 'Les deux mots de passe ne sont pas identiques.';
+    return;
+  }
+  localStorage.setItem(CLE_INVITATION, code);
+  $('btnInscription').disabled = true;
+  try {
+    const j = await authPost(`signup?redirect_to=${encodeURIComponent(ADRESSE)}`,
+      { email, password: mdp, data: { invitation: code } });
+    if (j.access_token) { garderSession(j); return demarrer(); }
+    message('Vérifiez vos e-mails 📩',
+      `Un e-mail vient d’être envoyé à <b>${echapper(email)}</b>.<br><br>
+       Cliquez sur le lien qu’il contient pour <b>activer votre compte</b> :
+       VetoLuma Pro s’ouvrira, déjà connecté.<br><br>
+       <span style="font-size:14px">Rien reçu ? Regardez dans les courriers indésirables (spam).</span>`);
+  } catch (err) {
+    $('erreurInscription').textContent = 'Inscription impossible : ' + err.message;
+  } finally {
+    $('btnInscription').disabled = false;
+  }
+});
+
+$('formOubli').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('emailOubli').value.trim();
+  $('erreurOubli').textContent = '';
+  $('btnOubli').disabled = true;
+  try {
+    await authPost(`recover?redirect_to=${encodeURIComponent(ADRESSE)}`, { email });
+    message('Vérifiez vos e-mails 📩',
+      `Si un compte existe pour <b>${echapper(email)}</b>, un e-mail vient de partir.<br><br>
+       Cliquez sur son lien pour choisir un <b>nouveau mot de passe</b>.`);
+  } catch (err) {
+    $('erreurOubli').textContent = 'Envoi impossible : ' + err.message;
+  } finally {
+    $('btnOubli').disabled = false;
+  }
+});
+
+$('formNouveauMdp').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const mdp = $('nouveauMdp').value;
+  $('erreurNouveauMdp').textContent = '';
+  if (mdp !== $('nouveauMdp2').value) {
+    $('erreurNouveauMdp').textContent = 'Les deux mots de passe ne sont pas identiques.';
+    return;
+  }
+  $('btnNouveauMdp').disabled = true;
+  try {
+    await authPost('user', { password: mdp }, true);
+    $('btnNouveauMdp').disabled = false;
+    voir('connexion');
+    demarrer();
+  } catch (err) {
+    $('btnNouveauMdp').disabled = false;
+    $('erreurNouveauMdp').textContent = 'Enregistrement impossible : ' + err.message;
+  }
+});
+
+// Retour depuis un lien reçu par e-mail (activation du compte ou mot de passe
+// oublié) : Supabase met la connexion dans l'adresse, après le « # ».
+async function lireRetourEmail() {
+  if (!location.hash.includes('access_token') && !location.hash.includes('error')) return null;
+  const p = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname + location.search);
+  if (p.get('error')) {
+    message('Lien plus valable',
+      'Ce lien a expiré ou a déjà servi. Recommencez : « Mot de passe oublié ? » ou « Nouveau membre ».');
+    return 'erreur';
+  }
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    headers: { apikey: SUPABASE_CLE, Authorization: 'Bearer ' + p.get('access_token') },
+  });
+  const user = await r.json();
+  garderSession({
+    access_token: p.get('access_token'), refresh_token: p.get('refresh_token'),
+    expires_in: Number(p.get('expires_in')) || 3600, user,
+  });
+  return p.get('type'); // 'signup' ou 'recovery'
+}
+
+// Relie le compte à sa clinique grâce au code d'invitation.
+async function rejoindre() {
+  const code = localStorage.getItem(CLE_INVITATION) || session?.invitation;
+  if (!code) return false;
+  try {
+    await api('rpc/rejoindre_clinique', { method: 'POST', body: JSON.stringify({ code_invitation: code }) });
+    localStorage.removeItem(CLE_INVITATION);
+    return true;
+  } catch (err) {
+    alert('Votre compte n’a pas pu être relié à la clinique : ' + err.message);
+    return false;
+  }
+}
+
 async function demarrer() {
-  if (!session) return montrerConnexion();
+  if (!session) return voir(localStorage.getItem(CLE_INVITATION) ? 'inscription' : 'connexion');
   let pro;
   try {
     [pro] = await api(`pros?select=nom&user_id=eq.${session.user_id}`);
+    if (!pro && await rejoindre()) [pro] = await api(`pros?select=nom&user_id=eq.${session.user_id}`);
   } catch (_) {
     garderSession(null);
-    return montrerConnexion();
+    return voir('connexion');
   }
   $('connexion').classList.add('cache');
   $('tableau').classList.remove('cache');
@@ -780,7 +980,23 @@ async function installer() {
 }
 
 montrerInstallation();
-demarrer();
+
+// Lien d'invitation : https://…/vetoluma-pro/?invitation=CODE
+(async () => {
+  const code = new URLSearchParams(location.search).get('invitation');
+  if (code) {
+    localStorage.setItem(CLE_INVITATION, code.trim().toUpperCase());
+    $('codeInvitation').value = code.trim().toUpperCase();
+    $('zoneCode').classList.add('cache');
+    $('inscriptionClinique').textContent = 'Vous êtes invité sur VetoLuma Pro : choisissez votre e-mail et votre mot de passe.';
+  } else if (localStorage.getItem(CLE_INVITATION)) {
+    $('codeInvitation').value = localStorage.getItem(CLE_INVITATION);
+  }
+  const retour = await lireRetourEmail().catch(() => 'erreur');
+  if (retour === 'erreur') return;
+  if (retour === 'recovery') return voir('nouveauMdp');
+  demarrer();
+})();
 </script>
 </body>
 </html>
