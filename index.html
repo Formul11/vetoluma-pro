@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex">
 <title>VetoLuma Pro</title>
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#4E9A8C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VetoLuma Pro">
 <style>
   :root {
     --vert: #4E9A8C; --vert-fonce: #2E6B5F; --vert-clair: #DCEEE8;
@@ -141,6 +146,11 @@
   .conv { cursor: pointer; }
   .conv:hover { border-color: var(--vert); }
   .conv.nonlu .animal { color: var(--texte); }
+  .installer {
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--vert-clair);
+    color: var(--vert-fonce); font-size: 14px; text-align: left;
+  }
+  .installer .bouton { margin-top: 8px; width: 100%; }
   @media (max-width: 560px) { .barre .titre span { display: none; } }
 </style>
 </head>
@@ -158,6 +168,7 @@
     <input id="motdepasse" type="password" autocomplete="current-password" required>
     <button class="bouton large" id="btnConnexion">Se connecter</button>
     <div class="erreur" id="erreurConnexion"></div>
+    <div class="installer cache" id="installerConnexion"></div>
   </form>
 </section>
 
@@ -167,6 +178,7 @@
     <div class="barre">
       <img src="logo.png" alt="">
       <div class="titre"><b>VetoLuma Pro</b><span id="nomClinique"></span></div>
+      <button class="bouton leger cache" id="btnInstaller" onclick="installer()">⬇ Installer l’appli</button>
       <span class="direct" id="direct">Chargement…</span>
       <button class="lien" id="deconnexion">Se déconnecter</button>
     </div>
@@ -725,6 +737,49 @@ function proposer(id) {
   modifier(id, { statut: 'propose', date_proposee: versIso(v), reponse: texte() });
 }
 
+// ---------- Installer comme une appli ----------
+// Une fois installée, VetoLuma Pro s'ouvre d'un clic sur son icône (bureau de
+// l'ordinateur ou écran d'accueil du téléphone), et reste connectée.
+let invitation = null;
+const dejaInstallee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  invitation = e;
+  montrerInstallation();
+});
+window.addEventListener('appinstalled', () => { invitation = null; montrerInstallation(); });
+
+function montrerInstallation() {
+  const possible = !dejaInstallee() && (invitation || iphone);
+  $('btnInstaller').classList.toggle('cache', !possible);
+  const zone = $('installerConnexion');
+  zone.classList.toggle('cache', !possible);
+  if (!possible) return;
+  zone.innerHTML = invitation
+    ? `📲 Installez VetoLuma Pro : elle s’ouvrira ensuite d’un clic, comme une appli.
+       <button type="button" class="bouton" onclick="installer()">⬇ Installer l’appli</button>`
+    : `📲 Pour l’avoir comme une appli : touchez <b>Partager</b> <span aria-hidden="true">⬆️</span>
+       puis <b>« Sur l’écran d’accueil »</b>.`;
+}
+
+async function installer() {
+  if (!invitation) {
+    alert(iphone
+      ? 'Touchez Partager ⬆️ puis « Sur l’écran d’accueil ».'
+      : 'Ouvrez le menu du navigateur (⋮) puis « Installer VetoLuma Pro ».');
+    return;
+  }
+  invitation.prompt();
+  await invitation.userChoice.catch(() => null);
+  invitation = null;
+  montrerInstallation();
+}
+
+montrerInstallation();
 demarrer();
 </script>
 </body>

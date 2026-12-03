@@ -1,0 +1,16 @@
+{
+  "name": "VetoLuma Pro",
+  "short_name": "VetoLuma Pro",
+  "description": "Les demandes de rendez-vous et les messages de vos clients",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#4E9A8C",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
