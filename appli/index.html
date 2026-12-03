@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Remplacé par la valeur de --base-href au moment de « flutter build web ». -->
+  <base href="/vetoluma-pro/appli/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VetoLuma : trouver un vétérinaire, prendre rendez-vous et garder le carnet de santé de vos animaux.">
+  <meta name="theme-color" content="#4E9A8C">
+
+  <!-- iPhone : installer sur l'écran d'accueil -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VetoLuma">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>VetoLuma</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; background: #FBF8F1; }
+    /* Écran pendant le chargement */
+    #chargement { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #4E9A8C; }
+    #chargement img { width: 110px; height: 110px; border-radius: 24px; }
+    #chargement b { font-size: 22px; }
+    /* Bandeau « Installer l'appli » */
+    #installer { position: fixed; left: 10px; right: 10px; bottom: 72px; z-index: 10; display: none; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #DCEEE8; color: #1F2A28; font: 14px/1.35 "Segoe UI", Roboto, Arial, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+    #installer.visible { display: flex; }
+    #installer .texte { flex: 1; }
+    #installer button { border: 0; border-radius: 20px; font: inherit; cursor: pointer; }
+    #installer .ok { background: #4E9A8C; color: #fff; font-weight: 700; padding: 8px 14px; }
+    #installer .fermer { background: transparent; font-size: 18px; padding: 4px 8px; color: #5E6966; }
+  </style>
+</head>
+<body>
+  <div id="chargement"><img src="icons/Icon-192.png" alt=""><b>VetoLuma</b><span>Chargement…</span></div>
+
+  <div id="installer">
+    <span class="texte" id="installerTexte"></span>
+    <button class="ok" id="installerOk">⬇ Installer</button>
+    <button class="fermer" id="installerFermer" aria-label="Fermer">✕</button>
+  </div>
+
+  <script>
+    // Le chargement est fini quand Flutter a dessiné son premier écran.
+    window.addEventListener('flutter-first-frame', () => document.getElementById('chargement').remove());
+
+    // Bandeau « Installer l'appli » (Android : bouton ; iPhone : explication).
+    (function () {
+      const bandeau = document.getElementById('installer');
+      const texte = document.getElementById('installerTexte');
+      const ok = document.getElementById('installerOk');
+      const dejaInstallee = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      const iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (dejaInstallee || localStorage.getItem('vetoluma_bandeau_ferme')) return;
+      let invitation = null;
+      const montrer = () => bandeau.classList.add('visible');
+      const cacher = () => bandeau.classList.remove('visible');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        if (iphone) return;
+        invitation = e;
+        texte.textContent = '📲 Installez VetoLuma sur votre téléphone.';
+        ok.style.display = '';
+        montrer();
+      });
+      window.addEventListener('appinstalled', cacher);
+      if (iphone) {
+        texte.innerHTML = '📲 Pour l’installer : touchez <b>Partager</b> ⬆️ puis <b>« Sur l’écran d’accueil »</b>.';
+        ok.style.display = 'none';
+        setTimeout(montrer, 2500);
+      }
+      ok.onclick = async () => {
+        if (!invitation) return;
+        invitation.prompt();
+        await invitation.userChoice.catch(() => null);
+        invitation = null;
+        cacher();
+      };
+      document.getElementById('installerFermer').onclick = () => {
+        localStorage.setItem('vetoluma_bandeau_ferme', '1');
+        cacher();
+      };
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
