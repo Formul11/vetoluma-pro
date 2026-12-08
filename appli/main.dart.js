@@ -22647,7 +22647,7 @@ ahq:function ahq(){},
 ajc:function ajc(a,b){this.d=a
 this.w=b},
 baJ(a){var s=new A.aff(a)
-return new A.n7(A.aD(a.h(0,"id")),A.av(a.h(0,"friendly_name")),B.b.np(B.V8,new A.afb(a),new A.afc()),B.b.np(B.Tt,new A.afd(a),new A.afe()),s.$1("created_at"),s.$1("updated_at"))},
+return new A.n7(A.aD(a.h(0,"id")),A.av(a.h(0,"friendly_name")),B.b.np(B.V7,new A.afb(a),new A.afc()),B.b.np(B.Tt,new A.afd(a),new A.afe()),s.$1("created_at"),s.$1("updated_at"))},
 lw:function lw(a,b){this.a=a
 this.b=b},
 kq:function kq(a,b){this.a=a
@@ -25447,8 +25447,8 @@ break
 case 5:s=l.a
 s===$&&A.a()
 s=A.bT(A.Fk(s+240),40)
-r=A.bT(A.ad4(l,B.vv,B.UR),24)
-q=A.bT(A.ad4(l,B.vv,B.UT),32)
+r=A.bT(A.ad4(l,B.vv,B.UQ),24)
+q=A.bT(A.ad4(l,B.vv,B.US),32)
 p=A.bT(l.a+15,8)
 o=A.bT(l.a+15,12)
 l.d===$&&A.a()
@@ -31865,7 +31865,7 @@ return r},
 b3G(a,b){var s
 if(b==null)return null
 if(a[0]==="_")return A.bli(b,B.d.cf(a,1))
-switch(A.EM(B.V7,new A.aRa(a))){case B.EG:return A.blj(b)
+switch(A.EM(B.V6,new A.aRa(a))){case B.EG:return A.blj(b)
 case B.EX:case B.EY:case B.EL:return A.bll(b)
 case B.EZ:case B.F_:case B.F1:case B.EM:return A.blm(b)
 case B.EI:case B.EJ:return A.bln(b)
@@ -33428,7 +33428,7 @@ else{switch(A.nC(b)){case 7:j=B.fy
 break
 case 6:j=B.Tm
 break
-default:j=B.UE
+default:j=B.UD
 break}s=j}r=new A.bg(Date.now(),0,!1).tC(36e8)
 j=A.b([],t.If)
 for(q=s.length,p=0;p<s.length;s.length===q||(0,A.z)(s),++p){o=s[p]
@@ -33701,7 +33701,7 @@ s=A.bw("[\xf4\xf6]",!0,!1)
 o=A.cg(o,s,"o")
 s=A.bw("['\u2019]",!0,!1)
 r=A.cg(o,s," ")
-for(q=0;q<2;++q){p=B.UY[q]
+for(q=0;q<2;++q){p=B.UX[q]
 if(A.aWB(r,p.a,0)){o=a.ax
 if(o==null)o=p.b
 s=a.CW
@@ -34303,7 +34303,7 @@ ahE(a){var s=a/100
 return(s<=0.0031308?s*12.92:1.055*Math.pow(s,0.4166666666666667)-0.055)*255},
 aTW(a){var s=Math.pow(Math.abs(a),0.42)
 return A.lO(a)*400*s/(s+27.13)},
-aTX(a){var s=A.aUb(a,B.UQ),r=A.aTW(s[0]),q=A.aTW(s[1]),p=A.aTW(s[2])
+aTX(a){var s=A.aUb(a,B.UP),r=A.aTW(s[0]),q=A.aTW(s[1]),p=A.aTW(s[2])
 return Math.atan2((r+q-2*p)/9,(11*r+-12*q+p)/11)},
 bbf(a,b){var s,r,q,p,o,n=B.f.bo(b,4)<=1?0:100,m=(b&1)===0?0:100
 if(b<4){s=(a-n*0.7152-m*0.0722)/0.2126
@@ -41331,7 +41331,7 @@ amv(){var s=this,r=s.r
 if(r==null){r=s.r=new A.Pd(s.c)
 r.d=new A.af6(s)}return r},
 Ru(a){var s,r=this
-if(B.b.m(B.V9,a.type)){s=r.amv()
+if(B.b.m(B.V8,a.type)){s=r.amv()
 s.toString
 s.saCF(r.c.$0().tC(5e5))
 if(r.f!==B.ur){r.f=B.ur
@@ -51987,7 +51987,7 @@ q=j.b.x
 q===$&&A.a()
 p=B.e.fC(8*q)
 for(q=j.e,o=8*q,n=j.f,q=q<1,m=j.c,l=0;l<o;++l){k=B.f.bo(l-p,8)
-s.r=m.eC(q?147:B.Uy[k]).gp()
+s.r=m.eC(q?147:B.Ux[k]).gp()
 a.eI(n,s)
 r.rotate(45,0,0)}r.restore()},
 ec(a){return a.b!==this.b||!a.c.j(0,this.c)||a.e!==this.e}}
@@ -96184,7 +96184,7 @@ A.a3L.prototype={
 r6(){return this.cy},
 uV(a){this.ap()},
 nt(a){a.toString
-return B.UJ[A.e9(a)]},
+return B.UI[A.e9(a)]},
 nT(){var s=this.y
 return(s==null?A.l(this).i("b5.T").a(s):s).a}}
 A.ZW.prototype={
@@ -101837,7 +101837,7 @@ r.f=s.d},
 $S:0}
 A.Tu.prototype={
 F(a){var s=this.c.a0(0,new A.f(0,40.95))
-return A.b08(A.QC(null,B.LQ,!0),B.u,new A.xW(1,B.Ur,new A.dl(B.I7,B.w)),s,1.25,B.a3B)}}
+return A.b08(A.QC(null,B.LQ,!0),B.u,new A.xW(1,B.Uq,new A.dl(B.I7,B.w)),s,1.25,B.a3B)}}
 A.tY.prototype={
 I(){return"MaterialType."+this.b}}
 A.Fg.prototype={
@@ -111643,7 +111643,7 @@ F(a){var s=null,r=t.p,q=A.bI(A.b([B.PI,B.c5,B.Ot,A.aTJ(B.Qg,B.aak,new A.aao(a),A
 if(new A.bg(p,0,!1).j_(o))p="Phase de test : VetoLuma Premium vous est offert jusqu\u2019au "+A.mv(o)+". Aucun paiement."
 else{p=B.e.ak(1.99,2)
 p="Version gratuite. Premium : "+(A.cg(p,".",",")+" \u20ac")+" par mois."}p=A.b([q,B.b4,A.V(p,s,s,s,s,s,s,s,s)],r)
-if(new A.bg(Date.now(),0,!1).j_(o))B.b.K(p,A.b([B.aV,B.aa5],r))
+if(new A.bg(Date.now(),0,!1).j_(o))B.b.K(p,A.b([B.aV,B.aa4],r))
 return A.hw(new A.al(B.NV,A.bo(p,B.Z,B.m,B.o),s),s,s,B.Nv)}}
 A.aao.prototype={
 $0(){return A.bm(this.a,!1).dj(A.eu(new A.aan(),null,t.z))},
@@ -111659,10 +111659,10 @@ l=A.cg(l,".",",")
 s=Date.now()
 r=$.a8u()
 q=t.p
-l=A.b([B.a9P,B.iI,B.abg,B.c6,A.bI(A.b([A.V(l+" \u20ac",o,o,o,o,A.cv(o,o,B.j,o,new A.bg(s,0,!1).j_(r)?B.qh:o,B.j,o,o,o,o,o,34,o,o,B.bJ,o,o,!0,o,o,o,o,o,o,o,o),o,o,o),B.YX],q),B.db,B.m,B.o,0)],q)
+l=A.b([B.a9P,B.iI,B.abg,B.c6,A.bI(A.b([A.V(l+" \u20ac",o,o,o,o,A.cv(o,o,B.j,o,new A.bg(s,0,!1).j_(r)?B.qh:o,B.j,o,o,o,o,o,34,o,o,B.bJ,o,o,!0,o,o,o,o,o,o,o,o),o,o,o),B.YW],q),B.db,B.m,B.o,0)],q)
 if(new A.bg(Date.now(),0,!1).j_(r)){s=A.cC(20)
-l.push(A.cK(o,A.V("\ud83c\udf81 Offert jusqu\u2019au "+A.mv(r),o,o,o,o,B.a9b,o,o,o),B.p,o,o,new A.c4(B.j,o,o,s,o,o,B.a9),o,o,B.tP,B.NN,o,o,o))}m=A.b([A.cK(o,A.bo(l,B.Z,B.m,B.o),B.p,o,o,new A.c4(o,o,o,m,o,B.ve,B.a9),o,o,o,B.Ob,o,o,o),B.iH,B.aa0,B.aV],q)
-for(p=0;p<6;++p){l=B.UD[p]
+l.push(A.cK(o,A.V("\ud83c\udf81 Offert jusqu\u2019au "+A.mv(r),o,o,o,o,B.a9b,o,o,o),B.p,o,o,new A.c4(B.j,o,o,s,o,o,B.a9),o,o,B.tP,B.NN,o,o,o))}m=A.b([A.cK(o,A.bo(l,B.Z,B.m,B.o),B.p,o,o,new A.c4(o,o,o,m,o,B.ve,B.a9),o,o,o,B.Ob,o,o,o),B.iH,B.aa_,B.aV],q)
+for(p=0;p<6;++p){l=B.UC[p]
 s=A.V(l.a,o,o,o,o,B.qm,o,o,o)
 r=A.V(l.b,o,o,o,o,B.dY,o,o,o)
 m.push(A.hw(A.fc(o,o,o,!0,!0,o,s,o,o,o,o,A.V(l.c,o,o,o,o,o,o,o,o),r,o,o),o,o,B.nA))}m.push(B.bo)
@@ -111678,7 +111678,7 @@ m.push(B.aba)
 return A.fz(n,o,A.eX(m,o,B.nE,o,!1),o,o,o)}}
 A.ao5.prototype={
 $1(a){var s=null,r=A.V("Pendant la phase de test, VetoLuma Premium est offert jusqu\u2019au "+A.mv($.a8u())+".\n\nAucun paiement ne vous est demand\xe9 : toutes les fonctions sont d\xe9j\xe0 ouvertes.",s,s,s,s,s,B.ax,s,s)
-return A.kb(A.b([A.iH(B.aag,new A.ao4(a),s)],t.p),r,B.aa3,B.abA)},
+return A.kb(A.b([A.iH(B.aag,new A.ao4(a),s)],t.p),r,B.aa2,B.abA)},
 $S:46}
 A.ao4.prototype={
 $0(){A.bm(this.a,!1).d_(null)
@@ -111744,7 +111744,7 @@ $0(){return A.a8c(this.a)},
 $S:0}
 A.ad8.prototype={
 $1(a){var s=null
-return new A.dG(new A.ac(0,1/0,0,A.bB(a,B.hb,t.w).w.a.b*0.85),A.awt(A.bo(A.b([B.a9V,B.aV,B.abe,B.bo,new A.dd(new A.ad7(),s,$.OV(),s)],t.p),B.Z,B.m,B.ar),s,B.Y,B.Od,s,B.ac),s)},
+return new A.dG(new A.ac(0,1/0,0,A.bB(a,B.hb,t.w).w.a.b*0.85),A.awt(A.bo(A.b([B.a9U,B.aV,B.abe,B.bo,new A.dd(new A.ad7(),s,$.OV(),s)],t.p),B.Z,B.m,B.ar),s,B.Y,B.Od,s,B.ac),s)},
 $S:715}
 A.ad7.prototype={
 $2(a,b){var s,r,q,p,o,n,m=$.OV()
@@ -111759,9 +111759,9 @@ r=A.axN(new A.af(s,new A.ad6(),r),3,r.i("F.E"))
 p=A.X(r,A.l(r).i("F.E"))
 s=t.p
 r=A.b([B.afv],s)
-if(q.length===0)r.push(B.YZ)
+if(q.length===0)r.push(B.YY)
 for(o=q.length,n=0;n<q.length;q.length===o||(0,A.z)(q),++n)r.push(new A.KT(q[n],null))
-if(p.length!==0){s=A.b([B.bo,B.afu,B.Z2],s)
+if(p.length!==0){s=A.b([B.bo,B.afu,B.Z1],s)
 for(o=p.length,n=0;n<p.length;p.length===o||(0,A.z)(p),++n)s.push(new A.KT(p[n],null))
 B.b.K(r,s)}return A.bo(r,B.Z,B.m,B.o)},
 $S:716}
@@ -111922,7 +111922,7 @@ i=f.z
 i=A.fc(B.a_,e,e,!0,!0,e,B.PK,e,f.gaj9(),e,e,A.V(i==null?"\xc0 choisir":A.mv(i),e,e,e,e,e,e,e,e),B.abb,B.kq,e)
 h=A.Xo(!1,f.r,B.QS,e,e,B.GU,e,e,B.cZ,new A.aEx(f))
 g=A.Xo(!1,f.w,B.QN,e,e,B.a50,e,e,B.cZ,e)
-return A.fz(d,e,A.aZp(e,A.eX(A.b([B.aV,s,B.ck,r,B.aV,q,B.lx,B.aa1,B.ck,o,B.c6,l,B.lx,B.a9R,B.ck,k,B.c6,i,B.ck,h,B.c6,g,B.Gp,A.i4(B.uT,A.V(f.a.c==null?"Ajouter":"Enregistrer",e,e,e,e,e,e,e,e),f.gahl(),e)],p),e,B.nE,e,!1),f.d),e,e,e)}}
+return A.fz(d,e,A.aZp(e,A.eX(A.b([B.aV,s,B.ck,r,B.aV,q,B.lx,B.aa0,B.ck,o,B.c6,l,B.lx,B.a9R,B.ck,k,B.c6,i,B.ck,h,B.c6,g,B.Gp,A.i4(B.uT,A.V(f.a.c==null?"Ajouter":"Enregistrer",e,e,e,e,e,e,e,e),f.gahl(),e)],p),e,B.nE,e,!1),f.d),e,e,e)}}
 A.aEo.prototype={
 $0(){return this.a.z=this.b},
 $S:0}
@@ -112002,7 +112002,7 @@ $0(){return A.b4h(this.b,this.a.c)},
 $S:0}
 A.Ro.prototype={
 F(a){var s=null
-return A.fz(A.fQ(s,s,s,s,s,B.abz,s),s,A.eX(A.b([B.Z4,B.c6,B.abR,B.abV,B.abU,B.abS,A.mh(s,s,B.V1,"\ud83d\udca1",B.cR,s,new A.ado(a),"Alimentation, activit\xe9, hygi\xe8ne, pr\xe9vention, dangers\u2026","Conseils")],t.p),s,B.tS,s,!1),s,s,s)}}
+return A.fz(A.fQ(s,s,s,s,s,B.abz,s),s,A.eX(A.b([B.Z3,B.c6,B.abR,B.abV,B.abU,B.abS,A.mh(s,s,B.V0,"\ud83d\udca1",B.cR,s,new A.ado(a),"Alimentation, activit\xe9, hygi\xe8ne, pr\xe9vention, dangers\u2026","Conseils")],t.p),s,B.tS,s,!1),s,s,s)}}
 A.ado.prototype={
 $0(){return A.bm(this.a,!1).dj(A.eu(new A.adn(),null,t.z))},
 $S:0}
@@ -112031,7 +112031,7 @@ i=A.V(l.a,e,e,e,e,B.qn,e,e,e)
 h=A.V(k,e,e,e,e,B.bW,e,e,e)
 g=A.b([],r)
 for(l=J.b6(l.c);l.q();)g.push(new A.al(B.tM,A.V("\u2022  "+l.gM(),e,e,e,e,B.GZ,e,e,e),e))
-q.push(A.hw(new A.E8(i,h,g,B.Z,B.O_,B.mx,new A.ud(j.b+"-"+k,m)),B.aL,e,B.nz))}q.push(B.Z3)
+q.push(A.hw(new A.E8(i,h,g,B.Z,B.O_,B.mx,new A.ud(j.b+"-"+k,m)),B.aL,e,B.nz))}q.push(B.Z2)
 return A.fz(d,e,A.eX(q,e,B.tS,e,!1),e,e,e)}}
 A.aEz.prototype={
 $1(a){var s=this.a
@@ -112193,7 +112193,7 @@ return A.rh(this.b,r.c,s,r.d,s,s,s)},
 $S:0}
 A.Cc.prototype={
 F(a){var s=null,r=this.c
-return A.bkV(r)?A.cK(B.J,B.M2,B.p,B.to,s,s,s,s,s,s,s,s,s):A.aio(A.XK(r).yR(),200,B.rn,!0,s,s)}}
+return A.bkV(r)?A.cK(B.J,B.M1,B.p,B.to,s,s,s,s,s,s,s,s,s):A.aio(A.XK(r).yR(),200,B.rn,!0,s,s)}}
 A.xb.prototype={
 F(a){var s=null,r=$.jk(),q=$.dr().a
 return A.fz(A.fQ(s,s,s,s,s,B.abh,s),s,new A.dd(new A.adq(q,r),s,r,s),s,s,A.aTK("ajouter-document",B.hO,B.H3,new A.adr(q,a)))}}
@@ -112402,7 +112402,7 @@ F(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=null,d=$.dr().a,c=A.fQ(e,e,e,e,e,A.
 for(s=d.length,r=0;r<d.length;d.length===s||(0,A.z)(d),++r){q=d[r]
 a.push(A.rJ(A.V(A.E2(q.c),e,e,e,e,e,e,e,e),A.V(q.b,e,e,e,e,e,e,e,e),new A.aFn(f,q),f.gV4()===q.a))}a=A.hq(a,0,8)
 s=A.b([],b)
-for(r=0;r<4;++r){p=B.UX[r]
+for(r=0;r<4;++r){p=B.UW[r]
 s.push(A.rJ(A.d2(A.bke(p),e,e,18),A.V(p,e,e,e,e,e,e,e,e),new A.aFo(f,p),f.gWU()===p))}s=A.hq(s,0,8)
 o=f.ga1H()
 n=A.b([],t.FG)
@@ -112417,7 +112417,7 @@ k.push(new A.nZ(B.bt,e,B.bp,B.u,A.b([new A.CX(new A.cB(g,g,g,g),B.aL,new A.cq(90
 j=f.y
 i=A.cm(A.ub(B.uQ,B.aai,j?e:new A.aFr(f),e),1)
 i=A.bI(A.b([i,B.dp,A.cm(A.ub(B.uR,B.aa7,j?e:new A.aFs(f),e),1)],b),B.t,B.m,B.o,0)
-return A.fz(c,e,A.eX(A.b([B.aa2,B.aV,a,B.lx,B.aah,B.aV,s,B.lx,o,B.c6,n,B.c6,m,B.iH,B.ab4,B.aV,k,B.b4,i,B.Gp,A.iH(B.qo,f.y?e:f.galj(),e),B.aV,B.aac],b),e,B.bZ,e,!1),e,e,e)}}
+return A.fz(c,e,A.eX(A.b([B.aa1,B.aV,a,B.lx,B.aah,B.aV,s,B.lx,o,B.c6,n,B.c6,m,B.iH,B.ab4,B.aV,k,B.b4,i,B.Gp,A.iH(B.qo,f.y?e:f.galj(),e),B.aV,B.aac],b),e,B.bZ,e,!1),e,e,e)}}
 A.aFf.prototype={
 $0(){return this.a.y=!0},
 $S:0}
@@ -112718,7 +112718,7 @@ if(h!=null&&h!==0){r=h>0
 q=r?"+":"\u2212"
 p=A.b36(Math.abs(h))
 s.push(new A.al(B.tM,A.V(q+p+" kg",n,n,n,n,A.cv(n,n,r?B.dH:B.mZ,n,n,n,n,n,n,n,n,n,n,n,B.aM,n,n,!0,n,n,n,n,n,n,n,n),n,n,n),n))}s=A.b([A.bI(s,B.db,B.m,B.o,0),A.V("Derni\xe8re pes\xe9e le "+A.mv(j.a),n,n,n,n,B.aE,n,n,n),B.cH,A.de(A.hd(n,n,n,new A.ZB(k,n),B.K),180,1/0)],i)
-if(k.length<2)s.push(B.YW)
+if(k.length<2)s.push(B.YV)
 i=A.b([A.hw(new A.al(B.O0,A.bo(s,B.Z,B.m,B.o),n),n,n,n),B.b4,A.i4(B.PW,B.aaJ,new A.aKy(m,a),n),B.b4],i)
 for(s=A.T(k).i("ch<1>"),r=new A.ch(k,s),r=new A.aH(r,r.gG(0),s.i("aH<ao.E>")),s=s.i("ao.E");r.q();){q=r.d
 if(q==null)q=s.a(q)
@@ -113099,7 +113099,7 @@ $2(a,b){var s,r,q,p,o=null,n=this.a,m=n.gaAW(),l=$.hX().b,k=A.T(l).i("af<1>"),j=
 l=t.p
 k=A.b([A.cK(o,B.aaN,B.p,o,o,new A.c4(B.th,o,o,A.cC(14),o,o,B.a9),o,o,o,B.fl,o,o,o),B.bo],l)
 for(s=m.length,r=0;r<m.length;m.length===s||(0,A.z)(m),++r)B.b.K(k,A.b([new A.a15(n.aKJ(m[r]),o),B.aV],l))
-if(j.length!==0){n=A.b([B.Z_],l)
+if(j.length!==0){n=A.b([B.YZ],l)
 for(s=j.length,r=0;r<j.length;j.length===s||(0,A.z)(j),++r){q=j[r]
 p=A.V(q.b,o,o,o,o,o,o,o,o)
 B.b.K(n,A.b([A.hw(A.fc(o,o,o,!0,!0,o,new A.lc(q,44,o),o,new A.adt(a,q),o,o,A.V(q.c,1,B.as,o,o,o,o,o,o),p,B.uY,o),o,o,o),B.aV],l))}B.b.K(k,n)}if(m.length===0&&j.length===0)B.b.K(k,A.b([B.a3L,B.aaq,B.cH,A.ea(A.i4(B.uX,B.aaD,new A.adu(a),o),o,o)],l))
@@ -113549,7 +113549,7 @@ g.push(new A.Ni(B.vC,n,m,new A.aEJ(j,q),i,o,p,i))}g=new A.al(B.nG,A.bo(g,B.t,B.m
 r=j.gZm()
 q=j.f
 p=q?B.kn:B.ko
-r=A.b2g(B.UH,i,p,"assets/images/autorisations.png",new A.aEK(j),"Localisation : "+r,"Autorisations")
+r=A.b2g(B.UG,i,p,"assets/images/autorisations.png",new A.aEK(j),"Localisation : "+r,"Autorisations")
 if(!q)q=B.q_
 else{q=t.p
 p=A.bI(A.b([A.xz("assets/images/localisation.png",i,i,32,32),B.dp,B.aab],q),B.t,B.m,B.o,0)
@@ -113560,7 +113560,7 @@ l=m||j.gC1()===!0?i:j.gahJ()
 m=m?B.Go:B.uV
 if(j.gC1()===!0)k="Localisation autoris\xe9e"
 else k=j.r===B.ev||!j.w?"Ouvrir les r\xe9glages":"Autoriser la localisation"
-q=new A.al(B.nG,A.hw(new A.al(B.de,A.bo(A.b([p,B.aV,new A.a_O(o,"\xc9tat : "+n,i),B.aV,B.a9Q,B.bo,A.i4(m,A.V(k,i,i,i,i,i,i,i,i),l,i)],q),B.Z,B.m,B.o),i),i,i,i),i)}return A.fz(h,i,A.eX(A.b([B.Ks,s,g,B.c6,r,A.Pi(B.eX,q,B.N,B.A),B.YU],t.p),i,B.de,i,!1),i,i,i)}}
+q=new A.al(B.nG,A.hw(new A.al(B.de,A.bo(A.b([p,B.aV,new A.a_O(o,"\xc9tat : "+n,i),B.aV,B.a9Q,B.bo,A.i4(m,A.V(k,i,i,i,i,i,i,i,i),l,i)],q),B.Z,B.m,B.o),i),i,i,i),i)}return A.fz(h,i,A.eX(A.b([B.Ks,s,g,B.c6,r,A.Pi(B.eX,q,B.N,B.A),B.Z4],t.p),i,B.de,i,!1),i,i,i)}}
 A.aED.prototype={
 $0(){return this.a.d=this.b},
 $S:0}
@@ -113709,14 +113709,14 @@ A.aF1.prototype={
 $2(a,b){var s,r,q,p,o,n=null,m=this.a,l=m.gkU(),k=m.KH(l.gaJS()),j=m.a.d,i=A.xz(j.ga7z(),n,n,32,32)
 i=A.kQ(n,B.an,!1,n,!0,B.u,n,A.my(),m.e,n,n,n,n,n,2,A.SS(n,new A.ic(4,A.cC(12),B.mw),n,n,n,n,n,n,!0,n,n,n,n,n,n,B.j,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,n,j.w,n,n,n,n,n,n,n,n,n,n,!0,!0,!1,n,new A.al(B.dQ,i,n),n,n,n,n,n,n,n,n,n,n,n,n,n),B.Y,!0,n,n,!0,n,!1,n,B.bF,n,n,n,n,n,n,n,n,1,n,n,!1,"\u2022",n,new A.aEX(m),n,new A.aEY(m),n,!1,n,n,!1,n,!0,n,B.bZ,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ap,n,B.cZ,n,B.GT,n,n)
 j=A.hg(n,n,B.fY,n,n,n,n)
-j=A.cm(A.aTJ(B.uX,B.aaS,l.c?n:m.gav8(),j),1)
+j=A.cm(A.aTJ(B.uX,B.aaR,l.c?n:m.gav8(),j),1)
 s=A.b_E(n,n,n,n,n,n,n,n,n,n,n,B.fY,n,n,n,n,n,n,n,n)
 r=t.p
 s=A.bI(A.b([j,B.dp,A.cm(A.ub(B.uV,B.aby,l.c?n:m.gahK(),s),1)],r),B.t,B.m,B.o,0)
 j=A.b([],t.OV)
 for(q=t.lM,p=0;p<4;++p){o=B.oF[p]
-j.push(new A.oW(o,A.V(""+o+" km",n,n,n,n,n,n,n,n),q))}j=A.b([i,B.c6,s,B.c6,A.bI(A.b([B.aaW,B.c5,A.cm(new A.yT(j,A.cy([l.x],t.S),new A.aEZ(m),B.J3,!1,n,t.WE),1)],r),B.t,B.m,B.o,0),B.b4,A.bI(A.b([B.PL,B.iG,A.cm(A.V("Autour de "+l.f,n,B.as,n,n,B.lJ,n,n,n),1)],r),B.t,B.m,B.o,0),B.b4],r)
-if(l.d&&!l.c)j.push(B.Z0)
+j.push(new A.oW(o,A.V(""+o+" km",n,n,n,n,n,n,n,n),q))}j=A.b([i,B.c6,s,B.c6,A.bI(A.b([B.aaV,B.c5,A.cm(new A.yT(j,A.cy([l.x],t.S),new A.aEZ(m),B.J3,!1,n,t.WE),1)],r),B.t,B.m,B.o,0),B.b4,A.bI(A.b([B.PL,B.iG,A.cm(A.V("Autour de "+l.f,n,B.as,n,n,B.lJ,n,n,n),1)],r),B.t,B.m,B.o,0),B.b4],r)
+if(l.d&&!l.c)j.push(B.Z_)
 if(l.c)j.push(new A.al(B.Of,A.bo(A.b([B.rQ,B.bo,A.V("Recherche des "+m.a.d.d+"\u2026",n,n,n,n,n,n,n,n)],r),B.t,B.m,B.o),n))
 else{i=l.e
 if(i!=null)j.push(new A.vI(B.uK,i,"R\xe9essayer",new A.aF_(m),n))
@@ -113834,7 +113834,7 @@ $1(a){return B.Nj},
 $S:288}
 A.Rp.prototype={
 F(a){var s=null,r=$.dr()
-return A.aYK(A.fz(A.fQ(s,s,B.a4z,s,s,B.aaV,s),s,new A.dd(new A.adx(r),s,r,s),s,s,A.aTK("nouveau-rdv",B.hO,B.ab3,new A.ady(a))),2)}}
+return A.aYK(A.fz(A.fQ(s,s,B.a4z,s,s,B.aaU,s),s,new A.dd(new A.adx(r),s,r,s),s,s,A.aTK("nouveau-rdv",B.hO,B.ab2,new A.ady(a))),2)}}
 A.adx.prototype={
 $2(a,b){var s=this.a
 return A.b0U(A.b([new A.KW(s.gO5(),"Aucun rendez-vous \xe0 venir.",!0,null),new A.KW(s.gaIs(),"Aucun rendez-vous pass\xe9.",!1,null)],t.p))},
@@ -113914,7 +113914,7 @@ $S:0}
 A.aIw.prototype={
 $1(a){var s=null,r=this.a
 r=A.V(r.b.b+" \xb7 "+r.e+"\n"+A.aWb(r.d)+" \xe0 "+A.BB(r.d),s,s,s,s,s,s,s,s)
-return A.kb(A.b([A.j7(B.aaK,s,s,new A.aIu(a),s,s),A.iH(B.ab1,new A.aIv(a),A.hg(B.b6,s,B.iE,s,s,s,s))],t.p),r,s,B.aaj)},
+return A.kb(A.b([A.j7(B.aaK,s,s,new A.aIu(a),s,s),A.iH(B.ab0,new A.aIv(a),A.hg(B.b6,s,B.iE,s,s,s,s))],t.p),r,s,B.aaj)},
 $S:46}
 A.aIu.prototype={
 $0(){A.bm(this.a,!1).d_(!1)
@@ -114185,7 +114185,7 @@ o=A.aWb(o)
 s=q.x
 s.toString
 q=A.V("Rendez-vous demand\xe9 pour "+p+" "+o+" \xe0 "+A.BB(s)+" chez "+q.a.c.b+".\n\nLa clinique va confirmer : vous verrez sa r\xe9ponse dans \xab Rendez-vous \xbb.",r,r,r,r,r,B.ax,r,r)
-return A.kb(A.b([A.iH(B.aaE,new A.aMw(a),r)],t.p),q,B.PT,B.ab2)},
+return A.kb(A.b([A.iH(B.aaE,new A.aMw(a),r)],t.p),q,B.PT,B.ab1)},
 $S:46}
 A.aMw.prototype={
 $0(){A.bm(this.a,!1).d_(null)
@@ -114282,7 +114282,7 @@ for(r=i.length,q=0;q<i.length;i.length===r||(0,A.z)(i),++q){p=i[q]
 o=A.V(A.E2(p.c)+" "+p.b,j,j,j,j,j,j,j,j)
 n=k.e
 n=n==null?j:n.a
-s.push(A.rJ(j,o,new A.aFc(k,p),n===p.a))}B.b.K(f,A.b([B.aaA,B.aV,A.hq(s,8,8),B.cH],g))}f.push(B.aa4)
+s.push(A.rJ(j,o,new A.aFc(k,p),n===p.a))}B.b.K(f,A.b([B.aaA,B.aV,A.hq(s,8,8),B.cH],g))}f.push(B.aa3)
 f.push(B.b4)
 f.push(k.Lz("Signes graves",B.b6,B.vp))
 f.push(k.Lz("Signes \xe0 faire voir",B.t1,B.Sm))
@@ -114307,7 +114307,7 @@ l=o.a
 r.a=l
 s.push(A.rJ(j,A.V(o.b,j,j,j,j,j,j,j,j),new A.aFe(r,k),k.r===l))}f.push(A.hq(s,0,6))
 f.push(B.iH)
-f.push(A.i4(B.PG,B.a9Z,k.galr(),A.hg(j,j,B.a3k,j,j,j,j)))
+f.push(A.i4(B.PG,B.a9Y,k.galr(),A.hg(j,j,B.a3k,j,j,j,j)))
 s=k.w
 if(s!=null)B.b.K(f,A.b([B.iH,new A.hj(new A.a3R(s,j),k.y)],g))
 return A.fz(h,j,A.eX(f,k.x,B.nE,j,!1),j,j,j)}}
@@ -114382,7 +114382,7 @@ s.w=null},
 $S:0}
 A.YI.prototype={
 F(a){var s=null
-return A.cK(s,B.aaY,B.p,s,s,new A.c4(B.th,s,s,A.cC(14),s,s,B.a9),s,s,s,B.jY,s,s,s)}}
+return A.cK(s,B.aaX,B.p,s,s,new A.c4(B.th,s,s,A.cC(14),s,s,B.a9),s,s,s,B.jY,s,s,s)}}
 A.a3R.prototype={
 M8(a){var s,r=t.kc.a(this.c.h(0,a))
 if(r==null)r=B.oK
@@ -114406,9 +114406,9 @@ m=j.h(0,"titre")
 m=A.V(A.k(m==null?"":m),k,k,k,k,B.a61,k,k,k)
 j=j.h(0,"explication")
 j=A.b([s,B.aV,m,B.ck,A.V(A.k(j==null?"":j),k,k,k,k,B.a5P,k,k,k),B.bo],n)
-if(i==="urgence")j.push(A.i4(B.ox,B.aaX,new A.aMP(a),A.hg(B.b6,k,B.fY,k,k,k,k)))
+if(i==="urgence")j.push(A.i4(B.ox,B.aaW,new A.aMP(a),A.hg(B.b6,k,B.fY,k,k,k,k)))
 else j.push(A.i4(B.oy,B.abi,new A.aMQ(a),A.hg(k,k,B.fY,k,k,k,k)))
-return A.bo(A.b([A.cK(k,A.bo(j,B.Z,B.m,B.o),B.p,k,k,new A.c4(q,k,p,o,k,k,B.a9),k,k,k,B.de,k,k,k),new A.Ba("Que faire en attendant",B.OV,l.M8("conseils"),B.af,k),new A.Ba("Appelez en urgence si\u2026",B.Pw,l.M8("signes_alerte"),B.b6,k),new A.Ba("Questions \xe0 poser au v\xe9t\xe9rinaire",B.P_,l.M8("questions_veto"),B.af,k),B.YY],n),B.bP,B.m,B.o)}}
+return A.bo(A.b([A.cK(k,A.bo(j,B.Z,B.m,B.o),B.p,k,k,new A.c4(q,k,p,o,k,k,B.a9),k,k,k,B.de,k,k,k),new A.Ba("Que faire en attendant",B.OV,l.M8("conseils"),B.af,k),new A.Ba("Appelez en urgence si\u2026",B.Pw,l.M8("signes_alerte"),B.b6,k),new A.Ba("Questions \xe0 poser au v\xe9t\xe9rinaire",B.P_,l.M8("questions_veto"),B.af,k),B.YX],n),B.bP,B.m,B.o)}}
 A.aMO.prototype={
 $1(a){return A.k(a)},
 $S:70}
@@ -115526,7 +115526,7 @@ s=p}for(;;)switch(s){case 0:d="(around:50000,"+A.k(n.r)+","+A.k(n.w)+")"
 c=A.b([],t.s)
 for(j=n.a,i=j.y,h=i.length,g=0;g<h;++g)c.push("nwr"+i[g]+d+";")
 j=j.Q
-if(j!=null)for(g=0;g<2;++g)c.push('nwr["'+B.V_[g]+'"]["name"~"'+j+'",i]'+d+";")
+if(j!=null)for(g=0;g<2;++g)c.push('nwr["'+B.UZ[g]+'"]["name"~"'+j+'",i]'+d+";")
 f="[out:json][timeout:25];("+B.b.nC(c)+");out center tags;"
 c=A.b([],t.fw)
 for(g=0;g<2;++g)c.push(n.Dc(B.vl[g],f))
@@ -119459,19 +119459,19 @@ B.Ks=new A.Q7(null)
 B.T=new A.C(0.5411764705882353,0,0,0,B.h)
 B.aE=new A.u(!0,B.T,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.ax=new A.o3(2,"center")
-B.a9W=new A.ak("La clinique est ferm\xe9e ce jour-l\xe0.\nChoisissez un autre jour.",null,B.aE,B.ax,null,null,null,null,null,null,null)
-B.Kt=new A.fS(B.J,null,null,B.a9W,null)
+B.a9V=new A.ak("La clinique est ferm\xe9e ce jour-l\xe0.\nChoisissez un autre jour.",null,B.aE,B.ax,null,null,null,null,null,null,null)
+B.Kt=new A.fS(B.J,null,null,B.a9V,null)
 B.tY=new A.a6(32,32,32,32)
-B.a9Y=new A.ak("Posez votre question \xe0 la clinique.\nElle vous r\xe9pondra ici d\xe8s qu\u2019elle aura lu votre message.",null,B.aE,B.ax,null,null,null,null,null,null,null)
-B.Z1=new A.al(B.tY,B.a9Y,null)
-B.Ku=new A.fS(B.J,null,null,B.Z1,null)
+B.a9X=new A.ak("Posez votre question \xe0 la clinique.\nElle vous r\xe9pondra ici d\xe8s qu\u2019elle aura lu votre message.",null,B.aE,B.ax,null,null,null,null,null,null,null)
+B.Z0=new A.al(B.tY,B.a9X,null)
+B.Ku=new A.fS(B.J,null,null,B.Z0,null)
 B.a5=new A.C(0.7019607843137254,1,1,1,B.h)
 B.lF=new A.u(!0,B.a5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.abs=new A.ak("Aucune photo de ce document.\nAjoutez-en avec \xab Modifier \xbb.",null,B.lF,B.ax,null,null,null,null,null,null,null)
 B.Kv=new A.fS(B.J,null,null,B.abs,null)
-B.aa6=new A.ak("Aucun animal pour l\u2019instant.",null,B.aE,B.ax,null,null,null,null,null,null,null)
-B.YV=new A.al(B.tY,B.aa6,null)
-B.Kx=new A.fS(B.J,null,null,B.YV,null)
+B.aa5=new A.ak("Aucun animal pour l\u2019instant.",null,B.aE,B.ax,null,null,null,null,null,null,null)
+B.YU=new A.al(B.tY,B.aa5,null)
+B.Kx=new A.fS(B.J,null,null,B.YU,null)
 B.j9=new A.hb(0,"close")
 B.ja=new A.hb(1,"error")
 B.mC=new A.hb(2,"join")
@@ -119636,9 +119636,9 @@ B.or=new A.aM(58560,"MaterialIcons",!1)
 B.Q3=new A.bu(B.or,34,B.b6,null,null)
 B.aM=new A.i6(700)
 B.a8e=new A.u(!0,B.b6,null,null,null,null,11,B.aM,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aa_=new A.ak("PDF",null,B.a8e,null,null,null,null,null,null,null,null)
-B.Vc=s([B.Q3,B.aa_],t.p)
-B.M2=new A.lj(B.ac,B.m,B.ar,B.t,null,B.co,null,0,B.Vc,null)
+B.a9Z=new A.ak("PDF",null,B.a8e,null,null,null,null,null,null,null,null)
+B.Vc=s([B.Q3,B.a9Z],t.p)
+B.M1=new A.lj(B.ac,B.m,B.ar,B.t,null,B.co,null,0,B.Vc,null)
 B.tp=new A.D5(0,"none")
 B.M3=new A.D5(1,"waiting")
 B.n9=new A.D5(3,"done")
@@ -120019,13 +120019,13 @@ B.aaI=new A.ak("Abonnement",null,B.a7l,null,null,null,null,null,null,null,null)
 B.Ot=new A.jz(1,B.cQ,B.aaI,null)
 B.o=new A.Tv(1,"max")
 B.a6b=new A.u(!0,B.af,null,null,null,null,30,B.bJ,null,null,null,null,1.1,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aaZ=new A.ak("VetoLuma",null,B.a6b,null,null,null,null,null,null,null,null)
-B.ab0=new A.ak("Votre v\xe9t\xe9rinaire \xe0 port\xe9e de patte",null,B.aE,null,null,null,null,null,null,null,null)
+B.aaY=new A.ak("VetoLuma",null,B.a6b,null,null,null,null,null,null,null,null)
+B.ab_=new A.ak("Votre v\xe9t\xe9rinaire \xe0 port\xe9e de patte",null,B.aE,null,null,null,null,null,null,null,null)
 B.H1=new A.u(!0,B.dG,null,null,null,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a9U=new A.ak("\xa9 2026 Eric Acker",null,B.H1,null,null,null,null,null,null,null,null)
-B.Um=s([B.aaZ,B.ab0,B.a9U],t.p)
-B.M1=new A.lj(B.ac,B.m,B.o,B.Z,null,B.co,null,0,B.Um,null)
-B.Ou=new A.jz(1,B.cQ,B.M1,null)
+B.aa6=new A.ak("\xa9 2026 VetoLuma by Eric Acker",null,B.H1,null,null,null,null,null,null,null,null)
+B.Vb=s([B.aaY,B.ab_,B.aa6],t.p)
+B.M2=new A.lj(B.ac,B.m,B.o,B.Z,null,B.co,null,0,B.Vb,null)
+B.Ou=new A.jz(1,B.cQ,B.M2,null)
 B.dv=new A.u(!0,null,null,null,null,null,16,B.aM,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aas=new A.ak("Documents",null,B.dv,null,null,null,null,null,null,null,null)
 B.Ov=new A.jz(1,B.cQ,B.aas,null)
@@ -120401,12 +120401,12 @@ B.qM=new A.Ai(2,"plus")
 B.a08=new A.aa(B.qM,"Plus de 2 jours")
 B.S1=s([B.a_y,B.a0h,B.a08],A.as("D<+(Ai,j)>"))
 B.S3=s([4,9,14,19],t.t)
-B.UG=s([137,80,78,71,13,10,26,10],t.Z)
+B.UF=s([137,80,78,71,13,10,26,10],t.Z)
 B.Qq=new A.pi(0,"png")
 B.Qy=new A.lF(B.Qq,!1,0,"png")
-B.Qo=new A.ne(B.UG,B.Qy,0,"png")
-B.UK=s([71,73,70,56,55,97],t.Z)
-B.Qn=new A.ne(B.UK,B.kr,1,"gif87a")
+B.Qo=new A.ne(B.UF,B.Qy,0,"png")
+B.UJ=s([71,73,70,56,55,97],t.Z)
+B.Qn=new A.ne(B.UJ,B.kr,1,"gif87a")
 B.TG=s([71,73,70,56,57,97],t.Z)
 B.Qm=new A.ne(B.TG,B.kr,2,"gif89a")
 B.Rz=s([255,216,255],t.Z)
@@ -120426,8 +120426,8 @@ B.Se=s([B.qX,B.HE],A.as("D<Mk>"))
 B.vm=s(["January","February","March","April","May","June","July","August","September","October","November","December"],t.s)
 B.Tk=s([0.41233895,0.35762064,0.18051042],t.n)
 B.SJ=s([0.2126,0.7152,0.0722],t.n)
-B.V5=s([0.01932141,0.11916382,0.95034478],t.n)
-B.Sg=s([B.Tk,B.SJ,B.V5],t.zg)
+B.V4=s([0.01932141,0.11916382,0.95034478],t.n)
+B.Sg=s([B.Tk,B.SJ,B.V4],t.zg)
 B.oF=s([5,10,20,50],t.t)
 B.vn=s([0,4,12,1,5,13,3,7,15],t.t)
 B.Sk=s([65533],t.t)
@@ -120470,7 +120470,7 @@ B.Sx=s([B.dt,B.h0,B.ax,B.iM,B.ap,B.lB],A.as("D<o3>"))
 B.T_=s([2,1.13276676],t.n)
 B.RG=s([2.18349805,1.20311921],t.n)
 B.Uj=s([2.33888662,1.28698796],t.n)
-B.Uq=s([2.48660575,1.36351941],t.n)
+B.Up=s([2.48660575,1.36351941],t.n)
 B.SD=s([2.62226596,1.44717976],t.n)
 B.SN=s([2.7514899,1.53385819],t.n)
 B.TD=s([3.36298265,1.98288283],t.n)
@@ -120478,7 +120478,7 @@ B.T4=s([4.08649929,2.23811846],t.n)
 B.Tr=s([4.85481134,2.47563463],t.n)
 B.SI=s([5.62945551,2.72948597],t.n)
 B.T0=s([6.43023796,2.98020421],t.n)
-B.vo=s([B.T_,B.RG,B.Uj,B.Uq,B.SD,B.SN,B.TD,B.T4,B.Tr,B.SI,B.T0],t.zg)
+B.vo=s([B.T_,B.RG,B.Uj,B.Up,B.SD,B.SN,B.TD,B.T4,B.Tr,B.SI,B.T0],t.zg)
 B.SB=s(["Arial"],t.s)
 B.SC=s([B.ms,B.mt],A.as("D<Cf>"))
 B.SE=s(["-apple-system","BlinkMacSystemFont"],t.s)
@@ -120514,8 +120514,8 @@ B.bX=new A.ml(0,"label")
 B.bG=new A.ml(1,"avatar")
 B.d3=new A.ml(2,"deleteIcon")
 B.SR=s([B.bX,B.bG,B.d3],A.as("D<ml>"))
-B.aaU=new A.ak("Modifier",null,null,null,null,null,null,null,null,null,null)
-B.ZX=new A.yn("modifier",B.aaU,null,t.wI)
+B.aaT=new A.ak("Modifier",null,null,null,null,null,null,null,null,null,null)
+B.ZX=new A.yn("modifier",B.aaT,null,t.wI)
 B.qp=new A.ak("Supprimer",null,null,null,null,null,null,null,null,null,null)
 B.ZW=new A.yn("supprimer",B.qp,null,t.wI)
 B.SS=s([B.ZX,B.ZW],A.as("D<pS<j>>"))
@@ -120649,37 +120649,37 @@ B.Uk=s(["Vermifuge","Antipuces","Antitiques","Antibiotique","Anti-inflammatoire"
 B.Ul=s(["CHPPiL (chien)","Rage","Leptospirose","Toux du chenil","Typhus-coryza (chat)","Leucose (chat)","VHD / myxomatose (lapin)"],t.s)
 B.kP=new A.f(0,2)
 B.IG=new A.bN(0.75,B.a7,B.t7,B.kP,1.5)
-B.Ur=s([B.IG],t.F)
+B.Uq=s([B.IG],t.F)
 B.LO=new A.C(1,0.9254901960784314,0.25098039215686274,0.47843137254901963,B.h)
 B.Lq=new A.C(1,0.4823529411764706,0.12156862745098039,0.6352941176470588,B.h)
 B.hV=s([B.LO,B.Lq],t.c)
-B.Uy=s([47,47,47,47,72,97,122,147],t.t)
+B.Ux=s([47,47,47,47,72,97,122,147],t.t)
 B.a0W=new A.bC("\ud83d\udeab","Sans publicit\xe9","La version gratuite affiche une petite banni\xe8re en bas de l\u2019\xe9cran.")
 B.a0V=new A.bC("\ud83d\udd14","Rappels de vaccins et de traitements","Une alerte avant chaque rappel, pour ne rien oublier.")
 B.a0u=new A.bC("\ud83d\udc3e","Animaux illimit\xe9s","Gratuit : jusqu\u2019\xe0 2 animaux. Premium : autant que vous voulez.")
 B.a0E=new A.bC("\ud83d\udec2","Passeports et documents illimit\xe9s","Toutes les pages, pour tous vos animaux.")
 B.a0C=new A.bC("\ud83d\udcc8","Suivi du poids et carnet complet","Courbe de poids, historique des soins.")
 B.a0D=new A.bC("\ud83d\udcac","Messages avec la clinique","Posez vos questions \xe0 votre v\xe9t\xe9rinaire.")
-B.UD=s([B.a0W,B.a0V,B.a0u,B.a0E,B.a0C,B.a0D],A.as("D<+(j,j,j)>"))
+B.UC=s([B.a0W,B.a0V,B.a0u,B.a0E,B.a0C,B.a0D],A.as("D<+(j,j,j)>"))
 B.hW=s([B.e7,B.c8,B.iZ,B.j_,B.mr],t.QP)
 B.a_u=new A.aa(510,720)
 B.a_z=new A.aa(840,1140)
-B.UE=s([B.a_u,B.a_z],t.gX)
+B.UD=s([B.a_u,B.a_z],t.gX)
 B.KW=new A.C(1,0.14901960784313725,0.6509803921568628,0.6039215686274509,B.h)
 B.LJ=new A.C(1,0,0.4117647058823529,0.3607843137254902,B.h)
-B.UH=s([B.KW,B.LJ],t.c)
-B.UJ=s([B.e8,B.hi,B.ra,B.j0,B.rb],A.as("D<kd>"))
+B.UG=s([B.KW,B.LJ],t.c)
+B.UI=s([B.e8,B.hi,B.ra,B.j0,B.rb],A.as("D<kd>"))
 B.Sp=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
 B.TW=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
 B.SG=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
-B.UQ=s([B.Sp,B.TW,B.SG],t.zg)
-B.UR=s([45,95,45,20,45,90,45,45,45],t.n)
-B.UT=s([120,120,20,45,20,15,20,120,120],t.n)
-B.UX=s(["Vaccins","Traitements","Poids","Documents"],t.s)
+B.UP=s([B.Sp,B.TW,B.SG],t.zg)
+B.UQ=s([45,95,45,20,45,90,45,45,45],t.n)
+B.US=s([120,120,20,45,20,15,20,120,120],t.n)
+B.UW=s(["Vaccins","Traitements","Poids","Documents"],t.s)
 B.adY=new A.KH("clos des potiers","03 88 05 71 76","Mo,Tu,Th,Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00",!1)
 B.adX=new A.KH("outre for","03 88 80 03 87","Mo-Fr 08:00-12:00,14:00-19:00; Sa 08:00-12:00",!0)
-B.UY=s([B.adY,B.adX],A.as("D<KH>"))
-B.V_=s(["shop","craft"],t.s)
+B.UX=s([B.adY,B.adX],A.as("D<KH>"))
+B.UZ=s(["shop","craft"],t.s)
 B.fB=new A.iQ(0,"controlModifier")
 B.fC=new A.iQ(1,"shiftModifier")
 B.fD=new A.iQ(2,"altModifier")
@@ -120690,35 +120690,35 @@ B.p6=new A.iQ(6,"scrollLockModifier")
 B.p7=new A.iQ(7,"functionModifier")
 B.AR=new A.iQ(8,"symbolModifier")
 B.vD=s([B.fB,B.fC,B.fD,B.fE,B.p4,B.p5,B.p6,B.p7,B.AR],A.as("D<iQ>"))
-B.Uv=s(['["shop"="pet_grooming"]','["craft"="pet_grooming"]'],t.s)
+B.Uu=s(['["shop"="pet_grooming"]','["craft"="pet_grooming"]'],t.s)
 B.a0b=new A.aa("toilettage",null)
 B.a0c=new A.aa("toiletteur",null)
 B.Ug=s([B.a0b,B.a0c],t.dI)
-B.AO=new A.nm("toiletteur","toiletteurs","Toiletteurs","un toiletteur","Salon de toilettage","Ex. Toilettage Haguenau",B.Uv,B.Ug,"toilett|dog.?groom|pet.?groom|hundesalon|hundefris|tondeu|(coiff|bain|beaut|spa).*(chien|chat|can|anim|toutou|pattes)",1,"toiletteur")
+B.AO=new A.nm("toiletteur","toiletteurs","Toiletteurs","un toiletteur","Salon de toilettage","Ex. Toilettage Haguenau",B.Uu,B.Ug,"toilett|dog.?groom|pet.?groom|hundesalon|hundefris|tondeu|(coiff|bain|beaut|spa).*(chien|chat|can|anim|toutou|pattes)",1,"toiletteur")
 B.TM=s(['["amenity"="animal_training"]','["craft"="animal_training"]'],t.s)
 B.a05=new A.aa("educateur canin",null)
 B.a_W=new A.aa("education canine",null)
 B.a_T=new A.aa("comportementaliste",null)
-B.Up=s([B.a05,B.a_W,B.a_T],t.dI)
-B.AQ=new A.nm("\xe9ducateur","\xe9ducateurs","\xc9ducateurs canins","un \xe9ducateur canin","\xc9ducateur canin \xb7 comportementaliste","Ex. \xc9ducation canine Haguenau",B.TM,B.Up,"[\xe9e]ducat|comportement|dressage|hundeschule|hundetrain|ob[\xe9e]issance|cani.?club",2,"educateur")
-B.V6=s(['["amenity"="animal_boarding"]'],t.s)
+B.Uo=s([B.a05,B.a_W,B.a_T],t.dI)
+B.AQ=new A.nm("\xe9ducateur","\xe9ducateurs","\xc9ducateurs canins","un \xe9ducateur canin","\xc9ducateur canin \xb7 comportementaliste","Ex. \xc9ducation canine Haguenau",B.TM,B.Uo,"[\xe9e]ducat|comportement|dressage|hundeschule|hundetrain|ob[\xe9e]issance|cani.?club",2,"educateur")
+B.V5=s(['["amenity"="animal_boarding"]'],t.s)
 B.a_t=new A.aa("pension canine",null)
 B.a_r=new A.aa("pension feline",null)
 B.a_I=new A.aa("pet sitter",null)
 B.a_R=new A.aa("dog sitter",null)
 B.a_X=new A.aa("garde animaux",null)
-B.UM=s([B.a_t,B.a_r,B.a_I,B.a_R,B.a_X],t.dI)
-B.AP=new A.nm("garde d\u2019animaux","gardes d\u2019animaux","Garde d\u2019animaux","une garde d\u2019animaux","Garde d\u2019animaux \xb7 pension","Ex. Pension canine Haguenau",B.V6,B.UM,"chenil|pet.?sitt|dog.?sitt|cat.?sitt|tierpension|hundepension|katzenpension|tierbetreuung|(pension|garde|h[\xf4o]tel|g[\xeei]te|accueil|sitter).*(chien|chat|anim|can|f[\xe9e]lin|toutou|compagnon)|(chien|chat|anim|can|f[\xe9e]lin).*(pension|garde|h[\xf4o]tel)",3,"garde")
-B.UC=s(['["shop"="pet"]'],t.s)
+B.UL=s([B.a_t,B.a_r,B.a_I,B.a_R,B.a_X],t.dI)
+B.AP=new A.nm("garde d\u2019animaux","gardes d\u2019animaux","Garde d\u2019animaux","une garde d\u2019animaux","Garde d\u2019animaux \xb7 pension","Ex. Pension canine Haguenau",B.V5,B.UL,"chenil|pet.?sitt|dog.?sitt|cat.?sitt|tierpension|hundepension|katzenpension|tierbetreuung|(pension|garde|h[\xf4o]tel|g[\xeei]te|accueil|sitter).*(chien|chat|anim|can|f[\xe9e]lin|toutou|compagnon)|(chien|chat|anim|can|f[\xe9e]lin).*(pension|garde|h[\xf4o]tel)",3,"garde")
+B.UB=s(['["shop"="pet"]'],t.s)
 B.a_M=new A.aa("animal","47.76Z")
 B.a_x=new A.aa("zoo","47.76Z")
 B.a_Q=new A.aa("animalerie",null)
 B.TL=s([B.a_M,B.a_x,B.a_Q],t.dI)
-B.AN=new A.nm("magasin","magasins","Animaleries","un magasin pour animaux","Animalerie \xb7 accessoires","Ex. Animalerie Haguenau",B.UC,B.TL,"animal|zoo|tom.?&.?co|truffaut|jardiland|aquari|croquett|tierbedarf|zoohandlung|fressnapf|futterhaus",4,"animalerie")
+B.AN=new A.nm("magasin","magasins","Animaleries","un magasin pour animaux","Animalerie \xb7 accessoires","Ex. Animalerie Haguenau",B.UB,B.TL,"animal|zoo|tom.?&.?co|truffaut|jardiland|aquari|croquett|tierbedarf|zoohandlung|fressnapf|futterhaus",4,"animalerie")
 B.ky=s([B.cF,B.AO,B.AQ,B.AP,B.AN],A.as("D<nm>"))
 B.L1=new A.C(1,0.5019607843137255,0.796078431372549,0.7686274509803922,B.h)
 B.KZ=new A.C(1,0,0.5372549019607843,0.4823529411764706,B.h)
-B.V1=s([B.L1,B.KZ],t.c)
+B.V0=s([B.L1,B.KZ],t.c)
 B.oN=s([!0,!1],t.HZ)
 B.EF=new A.dp(0,"abstime")
 B.EG=new A.dp(1,"bool")
@@ -120744,12 +120744,12 @@ B.ES=new A.dp(20,"timestamptz")
 B.ET=new A.dp(21,"timetz")
 B.EU=new A.dp(22,"tsrange")
 B.EV=new A.dp(23,"tstzrange")
-B.V7=s([B.EF,B.EG,B.ER,B.EW,B.EX,B.EY,B.EZ,B.F_,B.F0,B.F1,B.EH,B.EI,B.EJ,B.EK,B.EL,B.EM,B.EN,B.EO,B.EP,B.EQ,B.ES,B.ET,B.EU,B.EV],A.as("D<dp>"))
+B.V6=s([B.EF,B.EG,B.ER,B.EW,B.EX,B.EY,B.EZ,B.F_,B.F0,B.F1,B.EH,B.EI,B.EJ,B.EK,B.EL,B.EM,B.EN,B.EO,B.EP,B.EQ,B.ES,B.ET,B.EU,B.EV],A.as("D<dp>"))
 B.OB=new A.kq(0,"totp")
 B.OC=new A.kq(1,"phone")
 B.OD=new A.kq(2,"webauthn")
-B.V8=s([B.OB,B.OC,B.OD,B.ul],A.as("D<kq>"))
-B.V9=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
+B.V7=s([B.OB,B.OC,B.OD,B.ul],A.as("D<kq>"))
+B.V8=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
 B.t6=new A.C(1,0.25882352941176473,0.6470588235294118,0.9607843137254902,B.h)
 B.vE=s([B.t6,B.jt],t.c)
 B.om=new A.i6(100)
@@ -120821,7 +120821,7 @@ B.cP=new A.C(0.1411764705882353,0,0,0,B.h)
 B.cV=new A.f(0,1)
 B.Iw=new A.bN(0,B.a7,B.cP,B.cV,1)
 B.IE=new A.bN(0,B.a7,B.cx,B.cV,3)
-B.UI=s([B.IF,B.Iw,B.IE],t.F)
+B.UH=s([B.IF,B.Iw,B.IE],t.F)
 B.dU=new A.f(0,3)
 B.ID=new A.bN(-2,B.a7,B.cO,B.dU,1)
 B.IP=new A.bN(0,B.a7,B.cP,B.kP,2)
@@ -120830,7 +120830,7 @@ B.Sz=s([B.ID,B.IP,B.Iy],t.F)
 B.Ix=new A.bN(-2,B.a7,B.cO,B.dU,3)
 B.IA=new A.bN(0,B.a7,B.cP,B.dU,4)
 B.IY=new A.bN(0,B.a7,B.cx,B.cV,8)
-B.Us=s([B.Ix,B.IA,B.IY],t.F)
+B.Ur=s([B.Ix,B.IA,B.IY],t.F)
 B.IC=new A.bN(-1,B.a7,B.cO,B.kP,4)
 B.AW=new A.f(0,4)
 B.IL=new A.bN(0,B.a7,B.cP,B.AW,5)
@@ -120869,7 +120869,7 @@ B.Ya=new A.f(0,24)
 B.IT=new A.bN(3,B.a7,B.cP,B.Ya,38)
 B.IN=new A.bN(8,B.a7,B.cx,B.AX,46)
 B.Th=s([B.IB,B.IT,B.IN],t.F)
-B.WO=new A.cM([0,B.Ua,1,B.UI,2,B.Sz,3,B.Us,4,B.RE,6,B.SM,8,B.S2,9,B.Sj,12,B.SZ,16,B.SY,24,B.Th],A.as("cM<n,P<bN>>"))
+B.WO=new A.cM([0,B.Ua,1,B.UH,2,B.Sz,3,B.Ur,4,B.RE,6,B.SM,8,B.S2,9,B.Sj,12,B.SZ,16,B.SY,24,B.Th],A.as("cM<n,P<bN>>"))
 B.cT=new A.i(4294968065)
 B.pM=new A.au(B.cT,!1,!1,!0,!1,B.v)
 B.cC=new A.i(4294968066)
@@ -121406,19 +121406,19 @@ B.Tq=s(["Au moins 2 \xe0 3 sorties par jour, plus longues pour les chiens sporti
 B.a0o=new A.bC("\ud83c\udfbe","Activit\xe9 et jeux",B.Tq)
 B.T3=s(["Brossage r\xe9gulier : chaque semaine, ou chaque jour pour les poils longs.","Bain seulement si besoin, avec un shampoing pour chien.","V\xe9rifiez les oreilles, les yeux et les coussinets chaque semaine.","Griffes : \xe0 couper si elles touchent le sol \xe0 l\u2019arr\xeat.","Dents : brossage avec un dentifrice pour chien, id\xe9alement plusieurs fois par semaine."],t.s)
 B.a0P=new A.bC("\ud83d\udec1","Hygi\xe8ne et toilettage",B.T3)
-B.V3=s(["Visite chez le v\xe9t\xe9rinaire au moins une fois par an (deux fois pour un senior).","Vaccins \xe0 jour selon le calendrier donn\xe9 par votre v\xe9t\xe9rinaire.","Vermifuge et traitement contre puces et tiques r\xe9guliers, selon son mode de vie.","Identification obligatoire (puce \xe9lectronique) et passeport europ\xe9en pour voyager."],t.s)
-B.a0B=new A.bC("\ud83d\udc89","Pr\xe9vention sant\xe9",B.V3)
-B.Va=s(["\xc9ducation positive : r\xe9compensez ce qui est bien fait, plut\xf4t que punir.","Socialisez le chiot t\xf4t (personnes, chiens, bruits, lieux), en douceur.","Un coin calme \xe0 lui pour se reposer.","Apprenez-lui \xe0 rester seul progressivement.","Un changement brutal de comportement peut cacher une douleur : parlez-en au v\xe9t\xe9rinaire."],t.s)
-B.a10=new A.bC("\ud83e\udde0","Comportement",B.Va)
-B.UB=s(["Toxiques : chocolat, raisin et raisins secs, oignon, ail, xylitol (chewing-gums), avocat, alcool, caf\xe9.","Jamais de m\xe9dicament pour humain sans avis du v\xe9t\xe9rinaire (parac\xe9tamol, ibuprof\xe8ne\u2026).","Produits m\xe9nagers, antigel, raticides et anti-limaces hors de port\xe9e.","Os cuits, noyaux et \xe9pis de ma\xefs : risque d\u2019occlusion.","En cas d\u2019ingestion, appelez tout de suite un v\xe9t\xe9rinaire."],t.s)
-B.a0X=new A.bC("\u26a0\ufe0f","Dangers \xe0 la maison",B.UB)
+B.V2=s(["Visite chez le v\xe9t\xe9rinaire au moins une fois par an (deux fois pour un senior).","Vaccins \xe0 jour selon le calendrier donn\xe9 par votre v\xe9t\xe9rinaire.","Vermifuge et traitement contre puces et tiques r\xe9guliers, selon son mode de vie.","Identification obligatoire (puce \xe9lectronique) et passeport europ\xe9en pour voyager."],t.s)
+B.a0B=new A.bC("\ud83d\udc89","Pr\xe9vention sant\xe9",B.V2)
+B.V9=s(["\xc9ducation positive : r\xe9compensez ce qui est bien fait, plut\xf4t que punir.","Socialisez le chiot t\xf4t (personnes, chiens, bruits, lieux), en douceur.","Un coin calme \xe0 lui pour se reposer.","Apprenez-lui \xe0 rester seul progressivement.","Un changement brutal de comportement peut cacher une douleur : parlez-en au v\xe9t\xe9rinaire."],t.s)
+B.a10=new A.bC("\ud83e\udde0","Comportement",B.V9)
+B.UA=s(["Toxiques : chocolat, raisin et raisins secs, oignon, ail, xylitol (chewing-gums), avocat, alcool, caf\xe9.","Jamais de m\xe9dicament pour humain sans avis du v\xe9t\xe9rinaire (parac\xe9tamol, ibuprof\xe8ne\u2026).","Produits m\xe9nagers, antigel, raticides et anti-limaces hors de port\xe9e.","Os cuits, noyaux et \xe9pis de ma\xefs : risque d\u2019occlusion.","En cas d\u2019ingestion, appelez tout de suite un v\xe9t\xe9rinaire."],t.s)
+B.a0X=new A.bC("\u26a0\ufe0f","Dangers \xe0 la maison",B.UA)
 B.S0=s(["Jamais seul dans une voiture, m\xeame fen\xeatres entrouvertes : coup de chaleur mortel en quelques minutes.","Promenades t\xf4t le matin ou le soir en \xe9t\xe9 ; attention au bitume br\xfblant.","Chiens \xe0 museau court (bouledogue, carlin\u2026) : tr\xe8s sensibles \xe0 la chaleur.","Hiver : s\xe9chez-le apr\xe8s la pluie ; rincez les pattes apr\xe8s le sel de d\xe9neigement."],t.s)
 B.a0z=new A.bC("\u2600\ufe0f","Chaleur et froid",B.S0)
 B.T5=s([B.a0v,B.a0o,B.a0P,B.a0B,B.a10,B.a0X,B.a0z],t.dl)
 B.SK=s(["Une alimentation compl\xe8te pour chat (il a besoin de taurine, absente des aliments pour chien).","Plusieurs petits repas dans la journ\xe9e lui conviennent bien.","Encouragez-le \xe0 boire : fontaine \xe0 eau, gamelles loin de la nourriture, p\xe2t\xe9e.","Chat st\xe9rilis\xe9 : aliment adapt\xe9 et portions mesur\xe9es pour \xe9viter le surpoids.","Pas de lait de vache : beaucoup de chats adultes le dig\xe8rent mal."],t.s)
 B.a0k=new A.bC("\ud83d\udc1f","Alimentation",B.SK)
-B.Uw=s(["Deux \xe0 trois courtes s\xe9ances de jeu par jour (canne \xe0 p\xeache, balles).","Arbre \xe0 chat et griffoir : pour grimper, griffer et observer.","Chat d\u2019int\xe9rieur : variez les jouets, cachez des croquettes \xe0 trouver."],t.s)
-B.a0G=new A.bC("\ud83e\uddf6","Activit\xe9 et jeux",B.Uw)
+B.Uv=s(["Deux \xe0 trois courtes s\xe9ances de jeu par jour (canne \xe0 p\xeache, balles).","Arbre \xe0 chat et griffoir : pour grimper, griffer et observer.","Chat d\u2019int\xe9rieur : variez les jouets, cachez des croquettes \xe0 trouver."],t.s)
+B.a0G=new A.bC("\ud83e\uddf6","Activit\xe9 et jeux",B.Uv)
 B.SP=s(["Brossage hebdomadaire, quotidien pour les poils longs (moins de boules de poils).","Liti\xe8re propre : retirez les selles chaque jour ; une liti\xe8re par chat, plus une.","Placez la liti\xe8re au calme, loin de la gamelle.","Surveillez les dents et la mauvaise haleine."],t.s)
 B.a0l=new A.bC("\ud83e\udeae","Hygi\xe8ne et toilettage",B.SP)
 B.Ui=s(["Visite annuelle chez le v\xe9t\xe9rinaire, m\xeame pour un chat d\u2019int\xe9rieur.","Vaccins \xe0 jour (typhus, coryza, et leucose s\u2019il sort).","Vermifuge et antiparasitaire r\xe9guliers, surtout s\u2019il chasse ou sort.","St\xe9rilisation conseill\xe9e ; identification obligatoire."],t.s)
@@ -121427,19 +121427,19 @@ B.RF=s(["Le chat aime la routine : pr\xe9venez les changements en douceur.","Off
 B.a0K=new A.bC("\ud83e\udde0","Comportement",B.RF)
 B.RC=s(["Lys (toute la plante, m\xeame le pollen) : tr\xe8s toxique pour le chat.","Jamais de parac\xe9tamol ni d\u2019antiparasitaire pour chien (perm\xe9thrine) : mortels pour le chat.","Fils, \xe9lastiques, rubans : dangereux s\u2019ils sont aval\xe9s.","Fen\xeatres et balcons : s\xe9curisez-les (chute du \xab chat parachutiste \xbb).","Un chat m\xe2le qui force pour uriner sans r\xe9sultat : urgence."],t.s)
 B.a0Q=new A.bC("\u26a0\ufe0f","Dangers \xe0 la maison",B.RC)
-B.UF=s(["\xc9t\xe9 : coins frais et eau en plusieurs endroits.","Hiver : v\xe9rifiez le moteur de la voiture avant de d\xe9marrer (les chats s\u2019y cachent)."],t.s)
-B.a0N=new A.bC("\u2600\ufe0f","Chaleur et froid",B.UF)
-B.UO=s([B.a0k,B.a0G,B.a0l,B.a0F,B.a0K,B.a0Q,B.a0N],t.dl)
+B.UE=s(["\xc9t\xe9 : coins frais et eau en plusieurs endroits.","Hiver : v\xe9rifiez le moteur de la voiture avant de d\xe9marrer (les chats s\u2019y cachent)."],t.s)
+B.a0N=new A.bC("\u2600\ufe0f","Chaleur et froid",B.UE)
+B.UN=s([B.a0k,B.a0G,B.a0l,B.a0F,B.a0K,B.a0Q,B.a0N],t.dl)
 B.To=s(["Du foin \xe0 volont\xe9 : c\u2019est la base (80 % de son alimentation), pour les dents et la digestion.","Des l\xe9gumes verts frais chaque jour (salade romaine, endive, fanes de carotte, persil).","Granul\xe9s en petite quantit\xe9 ; fruits et carottes seulement en friandise.","Eau fra\xeeche toujours disponible."],t.s)
 B.a0T=new A.bC("\ud83e\udd6c","Alimentation",B.To)
-B.UU=s(["Au moins 3 \xe0 4 heures de libert\xe9 par jour, dans un espace s\xe9curis\xe9.","Le lapin est sociable : il vit mieux avec un cong\xe9n\xe8re (apr\xe8s st\xe9rilisation).","Cachettes, tunnels et objets \xe0 ronger."],t.s)
-B.a0n=new A.bC("\ud83c\udfc3","Activit\xe9 et espace",B.UU)
-B.UL=s(["Brossage r\xe9gulier, surtout pendant la mue.","V\xe9rifiez ses dents et ses griffes chaque mois.","Nettoyez la liti\xe8re souvent ; surveillez la propret\xe9 de l\u2019arri\xe8re-train."],t.s)
-B.a0s=new A.bC("\ud83e\udeae","Hygi\xe8ne",B.UL)
-B.UV=s(["Vaccins contre la myxomatose et la maladie h\xe9morragique (VHD), m\xeame s\u2019il ne sort pas.","Visite annuelle chez un v\xe9t\xe9rinaire qui conna\xeet les NAC.","St\xe9rilisation conseill\xe9e (notamment chez la femelle)."],t.s)
-B.a0p=new A.bC("\ud83d\udc89","Pr\xe9vention sant\xe9",B.UV)
-B.UA=s(["Plus de crottes ou plus d\u2019app\xe9tit depuis plus de 12 heures : urgence.","Fils \xe9lectriques \xe0 prot\xe9ger : il ronge tout.","\xc9vitez le soleil direct : il supporte mal la chaleur (au-del\xe0 de 25 \xb0C)."],t.s)
-B.a0R=new A.bC("\u26a0\ufe0f","Signes d\u2019alerte",B.UA)
+B.UT=s(["Au moins 3 \xe0 4 heures de libert\xe9 par jour, dans un espace s\xe9curis\xe9.","Le lapin est sociable : il vit mieux avec un cong\xe9n\xe8re (apr\xe8s st\xe9rilisation).","Cachettes, tunnels et objets \xe0 ronger."],t.s)
+B.a0n=new A.bC("\ud83c\udfc3","Activit\xe9 et espace",B.UT)
+B.UK=s(["Brossage r\xe9gulier, surtout pendant la mue.","V\xe9rifiez ses dents et ses griffes chaque mois.","Nettoyez la liti\xe8re souvent ; surveillez la propret\xe9 de l\u2019arri\xe8re-train."],t.s)
+B.a0s=new A.bC("\ud83e\udeae","Hygi\xe8ne",B.UK)
+B.UU=s(["Vaccins contre la myxomatose et la maladie h\xe9morragique (VHD), m\xeame s\u2019il ne sort pas.","Visite annuelle chez un v\xe9t\xe9rinaire qui conna\xeet les NAC.","St\xe9rilisation conseill\xe9e (notamment chez la femelle)."],t.s)
+B.a0p=new A.bC("\ud83d\udc89","Pr\xe9vention sant\xe9",B.UU)
+B.Uz=s(["Plus de crottes ou plus d\u2019app\xe9tit depuis plus de 12 heures : urgence.","Fils \xe9lectriques \xe0 prot\xe9ger : il ronge tout.","\xc9vitez le soleil direct : il supporte mal la chaleur (au-del\xe0 de 25 \xb0C)."],t.s)
+B.a0R=new A.bC("\u26a0\ufe0f","Signes d\u2019alerte",B.Uz)
 B.TJ=s([B.a0T,B.a0n,B.a0s,B.a0p,B.a0R],t.dl)
 B.Td=s(["Une alimentation adapt\xe9e \xe0 l\u2019esp\xe8ce (cochon d\u2019Inde, hamster, rat, chinchilla\u2026 ont des besoins diff\xe9rents).","Cochon d\u2019Inde : foin \xe0 volont\xe9 et vitamine C chaque jour (poivron, persil), il ne la fabrique pas.","L\xe9gumes frais en petite quantit\xe9 ; eau toujours propre."],t.s)
 B.a0j=new A.bC("\ud83c\udf3e","Alimentation",B.Td)
@@ -121447,19 +121447,19 @@ B.Tn=s(["Une cage la plus grande possible, avec cachettes, et une roue adapt\xe9
 B.a0Y=new A.bC("\ud83c\udfe0","Habitat et activit\xe9",B.Tn)
 B.TT=s(["Nettoyez les salissures chaque jour et la cage chaque semaine.","Pesez-le chaque semaine : une perte de poids est un signe d\u2019alerte.","Consultez un v\xe9t\xe9rinaire NAC s\u2019il mange moins, se cache ou respire bruyamment."],t.s)
 B.a0M=new A.bC("\ud83e\uddf9","Hygi\xe8ne et sant\xe9",B.TT)
-B.V2=s(["Courants d\u2019air, soleil direct et chaleur.","Chutes : manipulez-le pr\xe8s du sol."],t.s)
-B.a0x=new A.bC("\u26a0\ufe0f","Dangers",B.V2)
+B.V1=s(["Courants d\u2019air, soleil direct et chaleur.","Chutes : manipulez-le pr\xe8s du sol."],t.s)
+B.a0x=new A.bC("\u26a0\ufe0f","Dangers",B.V1)
 B.Vi=s([B.a0j,B.a0Y,B.a0M,B.a0x],t.dl)
 B.TP=s(["Un m\xe9lange adapt\xe9 \xe0 l\u2019esp\xe8ce, compl\xe9t\xe9 de fruits et l\xe9gumes frais.","Les graines de tournesol seules sont trop grasses.","Eau propre chaque jour."],t.s)
 B.a0H=new A.bC("\ud83c\udf3b","Alimentation",B.TP)
-B.UW=s(["Une grande cage avec perchoirs de diam\xe8tres diff\xe9rents.","Des sorties hors de la cage dans une pi\xe8ce s\xe9curis\xe9e.","Les perroquets et perruches ont besoin de compagnie et de jeux chaque jour."],t.s)
-B.a0L=new A.bC("\ud83e\udeb6","Activit\xe9 et habitat",B.UW)
+B.UV=s(["Une grande cage avec perchoirs de diam\xe8tres diff\xe9rents.","Des sorties hors de la cage dans une pi\xe8ce s\xe9curis\xe9e.","Les perroquets et perruches ont besoin de compagnie et de jeux chaque jour."],t.s)
+B.a0L=new A.bC("\ud83e\udeb6","Activit\xe9 et habitat",B.UV)
 B.SQ=s(["Baignoire \xe0 disposition ; nettoyage de la cage chaque semaine.","Plumes \xe9bouriff\xe9es, oiseau en boule au fond de la cage : consultez vite."],t.s)
 B.a0q=new A.bC("\ud83e\uddf9","Hygi\xe8ne et sant\xe9",B.SQ)
-B.US=s(["Fum\xe9es de po\xeales antiadh\xe9sives (t\xe9flon) surchauff\xe9es : mortelles pour les oiseaux.","Avocat, chocolat, sel et alcool : toxiques.","Fen\xeatres ouvertes, miroirs, autres animaux de la maison."],t.s)
-B.a0t=new A.bC("\u26a0\ufe0f","Dangers",B.US)
+B.UR=s(["Fum\xe9es de po\xeales antiadh\xe9sives (t\xe9flon) surchauff\xe9es : mortelles pour les oiseaux.","Avocat, chocolat, sel et alcool : toxiques.","Fen\xeatres ouvertes, miroirs, autres animaux de la maison."],t.s)
+B.a0t=new A.bC("\u26a0\ufe0f","Dangers",B.UR)
 B.Te=s([B.a0H,B.a0L,B.a0q,B.a0t],t.dl)
-B.X0=new A.cM([B.ep,B.T5,B.k1,B.UO,B.k2,B.TJ,B.k3,B.Vi,B.k4,B.Te],A.as("cM<i2,P<+(j,j,P<j>)>>"))
+B.X0=new A.cM([B.ep,B.T5,B.k1,B.UN,B.k2,B.TJ,B.k3,B.Vi,B.k4,B.Te],A.as("cM<i2,P<+(j,j,P<j>)>>"))
 B.XZ={"iso_8859-1:1987":0,"iso-ir-100":1,"iso_8859-1":2,"iso-8859-1":3,latin1:4,l1:5,ibm819:6,cp819:7,csisolatin1:8,"iso-ir-6":9,"ansi_x3.4-1968":10,"ansi_x3.4-1986":11,"iso_646.irv:1991":12,"iso646-us":13,"us-ascii":14,us:15,ibm367:16,cp367:17,csascii:18,ascii:19,csutf8:20,"utf-8":21}
 B.cu=new A.Pr()
 B.X1=new A.bW(B.XZ,[B.cv,B.cv,B.cv,B.cv,B.cv,B.cv,B.cv,B.cv,B.cv,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.cu,B.S,B.S],A.as("bW<j,mY>"))
@@ -121513,34 +121513,34 @@ B.Uf=s([B.Af,null,null,B.Au],t.L)
 B.SV=s([B.Ag,null,null,B.Av],t.L)
 B.TB=s([B.Ah,null,null,B.eA],t.L)
 B.Ru=s([B.Ai,null,null,B.Aw],t.L)
-B.UN=s([B.Aj,null,null,B.oY],t.L)
-B.Uz=s([B.Ak,null,null,B.i5],t.L)
+B.UM=s([B.Aj,null,null,B.oY],t.L)
+B.Uy=s([B.Ak,null,null,B.i5],t.L)
 B.Sn=s([B.Al,null,null,B.eB],t.L)
-B.V4=s([B.Am,null,null,B.i6],t.L)
-B.Ux=s([B.An,null,null,B.eC],t.L)
+B.V3=s([B.Am,null,null,B.i6],t.L)
+B.Uw=s([B.An,null,null,B.eC],t.L)
 B.Si=s([B.Ao,null,null,B.oZ],t.L)
 B.RA=s([B.Ap,null,null,B.eD],t.L)
 B.SA=s([B.Aq,null,null,B.i7],t.L)
 B.Uh=s([B.Ar,null,null,B.eE],t.L)
-B.Uo=s([B.As,null,null,B.i8],t.L)
+B.Un=s([B.As,null,null,B.i8],t.L)
 B.Sq=s([B.i3,B.i3,B.kF,null],t.L)
-B.UP=s([B.kB,null,B.kB,null],t.L)
+B.UO=s([B.kB,null,B.kB,null],t.L)
 B.T7=s([B.cT,null,null,B.eB],t.L)
 B.T8=s([B.cC,null,null,B.eC],t.L)
 B.T9=s([B.cD,null,null,B.eD],t.L)
-B.UZ=s([B.cU,null,null,B.eE],t.L)
-B.Ut=s([B.oS,null,null,B.oZ],t.L)
+B.UY=s([B.cU,null,null,B.eE],t.L)
+B.Us=s([B.oS,null,null,B.oZ],t.L)
 B.Sr=s([B.i2,B.i2,B.kE,null],t.L)
 B.TR=s([B.bz,null,null,B.eA],t.L)
 B.Ta=s([B.ex,null,null,B.i5],t.L)
 B.Sh=s([B.kA,null,null,B.oX],t.L)
 B.Tb=s([B.ey,null,null,B.i7],t.L)
-B.Uu=s([B.i1,null,null,B.oY],t.L)
+B.Ut=s([B.i1,null,null,B.oY],t.L)
 B.Ss=s([B.i4,B.i4,B.kG,null],t.L)
 B.Tc=s([B.i_,null,null,B.i6],t.L)
 B.TX=s([B.i0,null,null,B.i8],t.L)
 B.St=s([B.dR,B.dR,B.ez,null],t.L)
-B.X7=new A.cM(["*",B.Sc,"+",B.Uf,"-",B.SV,".",B.TB,"/",B.Ru,"0",B.UN,"1",B.Uz,"2",B.Sn,"3",B.V4,"4",B.Ux,"5",B.Si,"6",B.RA,"7",B.SA,"8",B.Uh,"9",B.Uo,"Alt",B.Sq,"AltGraph",B.UP,"ArrowDown",B.T7,"ArrowLeft",B.T8,"ArrowRight",B.T9,"ArrowUp",B.UZ,"Clear",B.Ut,"Control",B.Sr,"Delete",B.TR,"End",B.Ta,"Enter",B.Sh,"Home",B.Tb,"Insert",B.Uu,"Meta",B.Ss,"PageDown",B.Tc,"PageUp",B.TX,"Shift",B.St],A.as("cM<j,P<i?>>"))
+B.X7=new A.cM(["*",B.Sc,"+",B.Uf,"-",B.SV,".",B.TB,"/",B.Ru,"0",B.UM,"1",B.Uy,"2",B.Sn,"3",B.V3,"4",B.Uw,"5",B.Si,"6",B.RA,"7",B.SA,"8",B.Uh,"9",B.Un,"Alt",B.Sq,"AltGraph",B.UO,"ArrowDown",B.T7,"ArrowLeft",B.T8,"ArrowRight",B.T9,"ArrowUp",B.UY,"Clear",B.Us,"Control",B.Sr,"Delete",B.TR,"End",B.Ta,"Enter",B.Sh,"Home",B.Tb,"Insert",B.Ut,"Meta",B.Ss,"PageDown",B.Tc,"PageUp",B.TX,"Shift",B.St],A.as("cM<j,P<i?>>"))
 B.XU={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
 B.AJ=new A.bW(B.XU,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
 B.XS={"zh-Hant":0,"zh-TW":1,"zh-MO":2,"zh-HK":3,ja:4,ko:5,zh:6,"zh-Hans":7,"zh-CN":8}
@@ -121549,8 +121549,8 @@ B.TE=s(["Noto Sans HK","Noto Sans TC"],t.s)
 B.Sf=s(["Noto Sans JP"],t.s)
 B.RD=s(["Noto Sans KR"],t.s)
 B.vw=s(["Noto Sans SC"],t.s)
-B.Vb=s(["Noto Sans SC","Noto Sans TC"],t.s)
-B.kL=new A.bW(B.XS,[B.oI,B.oI,B.oI,B.TE,B.Sf,B.RD,B.vw,B.vw,B.Vb],t.VJ)
+B.Va=s(["Noto Sans SC","Noto Sans TC"],t.s)
+B.kL=new A.bW(B.XS,[B.oI,B.oI,B.oI,B.TE,B.Sf,B.RD,B.vw,B.vw,B.Va],t.VJ)
 B.Xb=new A.cM([B.iO,-7,B.h2,1,B.lM,7,B.eP,-1],A.as("cM<o6,n>"))
 B.XN={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
 B.DM=new A.G(458907)
@@ -121956,38 +121956,38 @@ B.YR=new A.Ub(0,"nearestOverlay")
 B.YS=new A.Ub(1,"rootOverlay")
 B.Kw=new A.fS(B.J,null,null,B.rQ,null)
 B.YT=new A.al(B.de,B.Kw,null)
-B.NB=new A.a6(0,24,0,0)
-B.H0=new A.u(!0,B.dG,null,null,null,null,12.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aaQ=new A.ak("\xa9 2026 Eric Acker\nVetoLuma \xb7 version 0.8\nAdresses, horaires et contacts : annuaire officiel des entreprises et \xa9 contributeurs OpenStreetMap",null,B.H0,B.ax,null,null,null,null,null,null,null)
-B.YU=new A.al(B.NB,B.aaQ,null)
 B.lG=new A.u(!0,B.T,null,null,null,null,12.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aax=new A.ak("Ajoutez une pes\xe9e pour voir la courbe se dessiner.",null,B.lG,null,null,null,null,null,null,null,null)
-B.YW=new A.al(B.tP,B.aax,null)
+B.YV=new A.al(B.tP,B.aax,null)
 B.Oi=new A.a6(6,0,0,6)
 B.aad=new A.ak("par mois",null,B.lF,null,null,null,null,null,null,null,null)
-B.YX=new A.al(B.Oi,B.aad,null)
+B.YW=new A.al(B.Oi,B.aad,null)
 B.Nx=new A.a6(0,14,0,0)
 B.a7z=new A.u(!0,B.dG,null,null,null,null,11.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aaw=new A.ak("R\xe9sultat donn\xe9 par des r\xe8gles de prudence, pas par un v\xe9t\xe9rinaire. En cas de doute, appelez votre v\xe9t\xe9rinaire.",null,B.a7z,B.ax,null,null,null,null,null,null,null)
-B.YY=new A.al(B.Nx,B.aaw,null)
+B.YX=new A.al(B.Nx,B.aaw,null)
 B.ab8=new A.ak("Aucune clinique de garde connue \xe0 moins de 50 km. Appelez un cabinet ci-dessous : son r\xe9pondeur donne le v\xe9t\xe9rinaire de garde.",null,B.aE,null,null,null,null,null,null,null,null)
-B.YZ=new A.al(B.hI,B.ab8,null)
+B.YY=new A.al(B.hI,B.ab8,null)
 B.Oh=new A.a6(4,12,4,8)
 B.aaC=new A.ak("\xc9crire \xe0 un de mes v\xe9t\xe9rinaires",null,B.dv,null,null,null,null,null,null,null,null)
-B.Z_=new A.al(B.Oh,B.aaC,null)
+B.YZ=new A.al(B.Oh,B.aaC,null)
 B.Rq=new A.F8(null,null,null,null,null,null,null)
-B.Z0=new A.al(B.nz,B.Rq,null)
+B.Z_=new A.al(B.nz,B.Rq,null)
 B.aaG=new A.ak("La nuit, le dimanche et les jours f\xe9ri\xe9s, leur r\xe9pondeur indique le v\xe9t\xe9rinaire de garde.",null,B.lG,null,null,null,null,null,null,null,null)
-B.Z2=new A.al(B.nB,B.aaG,null)
+B.Z1=new A.al(B.nB,B.aaG,null)
 B.lI=new A.u(!0,B.dG,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aa8=new A.ak("Conseils g\xe9n\xe9raux : votre v\xe9t\xe9rinaire reste la bonne personne pour les adapter \xe0 votre animal.",null,B.lI,B.ax,null,null,null,null,null,null,null)
-B.Z3=new A.al(B.nC,B.aa8,null)
+B.Z2=new A.al(B.nC,B.aa8,null)
 B.ab6=new A.ak("Conseils pour une vie saine et heureuse, et les pros qui prennent soin de votre compagnon.",null,B.aE,null,null,null,null,null,null,null,null)
-B.Z4=new A.al(B.cz,B.ab6,null)
+B.Z3=new A.al(B.cz,B.ab6,null)
+B.NB=new A.a6(0,24,0,0)
+B.H0=new A.u(!0,B.dG,null,null,null,null,12.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.ab3=new A.ak("\xa9 2026 VetoLuma by Eric Acker\nVetoLuma \xb7 version 0.8\nAdresses, horaires et contacts : annuaire officiel des entreprises et \xa9 contributeurs OpenStreetMap",null,B.H0,B.ax,null,null,null,null,null,null,null)
+B.Z4=new A.al(B.NB,B.ab3,null)
 B.a9N=new A.ak("Ce cabinet n\u2019utilise pas encore VetoLuma : la r\xe9servation ci-dessous est une d\xe9monstration. Pour un vrai rendez-vous, appelez-le.",null,B.lG,B.ax,null,null,null,null,null,null,null)
 B.Z5=new A.al(B.nA,B.a9N,null)
-B.a9X=new A.ak("Photographiez son passeport, son carnet de sant\xe9, une ordonnance, des r\xe9sultats d\u2019analyses ou une facture : tout reste rang\xe9 ici.",null,B.aE,B.ax,null,null,null,null,null,null,null)
-B.Z6=new A.al(B.fl,B.a9X,null)
+B.a9W=new A.ak("Photographiez son passeport, son carnet de sant\xe9, une ordonnance, des r\xe9sultats d\u2019analyses ou une facture : tout reste rang\xe9 ici.",null,B.aE,B.ax,null,null,null,null,null,null,null)
+B.Z6=new A.al(B.fl,B.a9W,null)
 B.B4=new A.ye(null)
 B.ci=new A.Ui(0,"fill")
 B.bT=new A.Ui(1,"stroke")
@@ -122483,12 +122483,12 @@ B.abf=new A.ak("Cochez au moins un sympt\xf4me.",null,null,null,null,null,null,n
 B.a42=new A.fi(B.abf,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
 B.aae=new A.ak("Ajoutez d\u2019abord un animal.",null,null,null,null,null,null,null,null,null,null)
 B.Gt=new A.fi(B.aae,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
-B.aaR=new A.ak("Message non envoy\xe9 : v\xe9rifiez votre connexion.",null,null,null,null,null,null,null,null,null,null)
-B.a43=new A.fi(B.aaR,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
-B.ab_=new A.ak("Annulation non transmise : pas de connexion.",null,null,null,null,null,null,null,null,null,null)
-B.a44=new A.fi(B.ab_,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
-B.aaT=new A.ak("Aucune appli pour lire les PDF sur ce t\xe9l\xe9phone.",null,null,null,null,null,null,null,null,null,null)
-B.a45=new A.fi(B.aaT,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
+B.aaQ=new A.ak("Message non envoy\xe9 : v\xe9rifiez votre connexion.",null,null,null,null,null,null,null,null,null,null)
+B.a43=new A.fi(B.aaQ,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
+B.aaZ=new A.ak("Annulation non transmise : pas de connexion.",null,null,null,null,null,null,null,null,null,null)
+B.a44=new A.fi(B.aaZ,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
+B.aaS=new A.ak("Aucune appli pour lire les PDF sur ce t\xe9l\xe9phone.",null,null,null,null,null,null,null,null,null,null)
+B.a45=new A.fi(B.aaS,null,null,null,null,null,null,null,null,null,null,null,null,B.b7,!1,null,null,null,B.u,null)
 B.q2=new A.HI(0,"permissive")
 B.a46=new A.HI(1,"normal")
 B.a47=new A.HI(2,"forced")
@@ -122546,8 +122546,8 @@ B.qc=new A.axL(1,"label")
 B.a4x=new A.zo(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.a4C=new A.o2("\xc0 venir",null)
 B.a4H=new A.o2("Pass\xe9s",null)
-B.Un=s([B.a4C,B.a4H],t.p)
-B.a4z=new A.zn(B.Un,!1,null,null)
+B.Um=s([B.a4C,B.a4H],t.p)
+B.a4z=new A.zn(B.Um,!1,null,null)
 B.a4A=new A.Xc(0,"linear")
 B.a4B=new A.Xc(1,"elastic")
 B.GH=new A.axW("tap")
@@ -122914,17 +122914,17 @@ B.a9Q=new A.ak("Sert \xe0 trouver les v\xe9t\xe9rinaires autour de vous. Appuyez
 B.a9R=new A.ak("Sexe",null,B.bW,null,null,null,null,null,null,null,null)
 B.a9T=new A.ak("Accepter cette heure",null,null,null,null,null,null,null,null,null,null)
 B.a6k=new A.u(!0,null,null,null,null,null,20,B.bJ,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a9V=new A.ak("Urgence v\xe9t\xe9rinaire",null,B.a6k,null,null,null,null,null,null,null,null)
+B.a9U=new A.ak("Urgence v\xe9t\xe9rinaire",null,B.a6k,null,null,null,null,null,null,null,null)
 B.qo=new A.ak("Enregistrer",null,null,null,null,null,null,null,null,null,null)
-B.a9Z=new A.ak("\xc9valuer",null,null,null,null,null,null,null,null,null,null)
-B.aa0=new A.ak("Inclus dans Premium",null,B.lH,null,null,null,null,null,null,null,null)
-B.aa1=new A.ak("Esp\xe8ce",null,B.bW,null,null,null,null,null,null,null,null)
-B.aa2=new A.ak("Animal",null,B.bW,null,null,null,null,null,null,null,null)
+B.a9Y=new A.ak("\xc9valuer",null,null,null,null,null,null,null,null,null,null)
+B.aa_=new A.ak("Inclus dans Premium",null,B.lH,null,null,null,null,null,null,null,null)
+B.aa0=new A.ak("Esp\xe8ce",null,B.bW,null,null,null,null,null,null,null,null)
+B.aa1=new A.ak("Animal",null,B.bW,null,null,null,null,null,null,null,null)
 B.a5K=new A.u(!0,null,null,null,null,null,44,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aa3=new A.ak("\ud83c\udf81",null,B.a5K,null,null,null,null,null,null,null,null)
-B.aa4=new A.ak("Qu\u2019observez-vous ? Cochez tout ce qui correspond.",null,B.bW,null,null,null,null,null,null,null,null)
+B.aa2=new A.ak("\ud83c\udf81",null,B.a5K,null,null,null,null,null,null,null,null)
+B.aa3=new A.ak("Qu\u2019observez-vous ? Cochez tout ce qui correspond.",null,B.bW,null,null,null,null,null,null,null,null)
 B.a6_=new A.u(!0,B.dH,null,null,null,null,null,B.aM,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aa5=new A.ak("\ud83c\udf81 Premium offert pendant le test",null,B.a6_,null,null,null,null,null,null,null,null)
+B.aa4=new A.ak("\ud83c\udf81 Premium offert pendant le test",null,B.a6_,null,null,null,null,null,null,null,null)
 B.aa7=new A.ak("Galerie",null,null,null,null,null,null,null,null,null,null)
 B.aaa=new A.ak("Retirer la photo",null,null,null,null,null,null,null,null,null,null)
 B.aab=new A.ak("Localisation",null,B.dv,null,null,null,null,null,null,null,null)
@@ -122962,15 +122962,15 @@ B.aaM=new A.ak("Param\xe8tres",null,B.du,null,null,null,null,null,null,null,null
 B.aaN=new A.ak("\u26a0\ufe0f La messagerie ne sert pas aux urgences. En cas de danger, appelez une clinique de garde.",null,null,null,null,null,null,null,null,null,null)
 B.aaO=new A.ak("Continuer",null,null,null,null,null,null,null,null,null,null)
 B.aaP=new A.ak("\xc9valuer les sympt\xf4mes",null,B.du,null,null,null,null,null,null,null,null)
-B.aaS=new A.ak("Rechercher",null,null,null,null,null,null,null,null,null,null)
-B.aaV=new A.ak("Mes rendez-vous",null,B.du,null,null,null,null,null,null,null,null)
-B.aaW=new A.ak("Rayon :",null,null,null,null,null,null,null,null,null,null)
-B.aaX=new A.ak("Appeler une clinique de garde",null,null,null,null,null,null,null,null,null,null)
+B.aaR=new A.ak("Rechercher",null,null,null,null,null,null,null,null,null,null)
+B.aaU=new A.ak("Mes rendez-vous",null,B.du,null,null,null,null,null,null,null,null)
+B.aaV=new A.ak("Rayon :",null,null,null,null,null,null,null,null,null,null)
+B.aaW=new A.ak("Appeler une clinique de garde",null,null,null,null,null,null,null,null,null,null)
 B.a7B=new A.u(!0,null,null,null,null,null,13,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aaY=new A.ak("\ud83e\ude7a Ce questionnaire aide \xe0 savoir s\u2019il faut consulter, mais il ne remplace pas un v\xe9t\xe9rinaire et ne pose pas de diagnostic. Si votre animal semble en danger, appelez tout de suite une clinique de garde.",null,B.a7B,null,null,null,null,null,null,null,null)
-B.ab1=new A.ak("Annuler le RDV",null,null,null,null,null,null,null,null,null,null)
-B.ab2=new A.ak("Demande envoy\xe9e !",null,null,null,null,null,null,null,null,null,null)
-B.ab3=new A.ak("Nouveau",null,null,null,null,null,null,null,null,null,null)
+B.aaX=new A.ak("\ud83e\ude7a Ce questionnaire aide \xe0 savoir s\u2019il faut consulter, mais il ne remplace pas un v\xe9t\xe9rinaire et ne pose pas de diagnostic. Si votre animal semble en danger, appelez tout de suite une clinique de garde.",null,B.a7B,null,null,null,null,null,null,null,null)
+B.ab0=new A.ak("Annuler le RDV",null,null,null,null,null,null,null,null,null,null)
+B.ab1=new A.ak("Demande envoy\xe9e !",null,null,null,null,null,null,null,null,null,null)
+B.ab2=new A.ak("Nouveau",null,null,null,null,null,null,null,null,null,null)
 B.ab4=new A.ak("Photos des pages",null,B.bW,null,null,null,null,null,null,null,null)
 B.ab5=new A.ak("\xc9crire",null,null,null,null,null,null,null,null,null,null)
 B.ab7=new A.ak("Message copi\xe9",null,null,null,null,null,null,null,null,null,null)
@@ -123049,8 +123049,8 @@ B.KN=new A.C(1,1,0.7176470588235294,0.30196078431372547,B.h)
 B.Ld=new A.C(1,0.9607843137254902,0.48627450980392156,0,B.h)
 B.SU=s([B.KN,B.Ld],t.c)
 B.abT=new A.o7(B.cF,B.SU,"Trouver, ajouter et voir mes v\xe9t\xe9rinaires",null)
-B.V0=s([B.t0,B.jt],t.c)
-B.abU=new A.o7(B.AP,B.V0,"Pet-sitters, pensions et gardes \xe0 domicile",null)
+B.V_=s([B.t0,B.jt],t.c)
+B.abU=new A.o7(B.AP,B.V_,"Pet-sitters, pensions et gardes \xe0 domicile",null)
 B.M0=new A.C(1,0.5058823529411764,0.7803921568627451,0.5176470588235295,B.h)
 B.Tu=s([B.M0,B.ek],t.c)
 B.abV=new A.o7(B.AQ,B.Tu,"\xc9ducateurs canins et comportementalistes",null)

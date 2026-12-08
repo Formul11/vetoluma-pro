@@ -26,7 +26,8 @@
   .cache { display: none !important; }
 
   /* Connexion */
-  #connexion { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  #connexion { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 24px 24px 0; }
+  .copyright { margin: 0; padding: 14px 0 16px; text-align: center; font-size: 12.5px; color: var(--doux); }
   .boite {
     width: 100%; max-width: 380px; background: #fff; border-radius: 22px;
     padding: 32px 28px; box-shadow: 0 8px 30px rgba(46,107,95,.12); text-align: center;
@@ -226,6 +227,7 @@
     <p id="messageTexte" style="margin-bottom:0"></p>
     <div class="liens"><button type="button" class="lien" onclick="voir('connexion')">Retour à la connexion</button></div>
   </div>
+  <p class="copyright">© 2026 VetoLuma by Eric Acker</p>
 </section>
 
 <!-- Tableau de bord -->
@@ -250,6 +252,7 @@
     </div>
     <div id="liste"></div>
   </main>
+  <footer class="copyright">© 2026 VetoLuma by Eric Acker</footer>
 </section>
 
 <script>
